@@ -1,19 +1,12 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
+import * as leafletHeat from 'leaflet.heat'
 import goaBoundary from '../data/goa-boundary.json'
-
-// Group reports into grid cells of roughly 300 m.
-function cluster(reports) {
-  const cells = {}
-  for (const r of reports) {
-    const c = cells[`${Math.round(r.lat / 0.003)}:${Math.round(r.lng / 0.003)}`] ||= { items: [], lat: 0, lng: 0 }
-    c.items.push(r); c.lat += r.lat; c.lng += r.lng
-  }
-  return Object.values(cells).map(c => ({ ...c, lat: c.lat / c.items.length, lng: c.lng / c.items.length }))
-}
+import { groupReportsByRadius } from '../lib.js'
 
 const GOA_MAX_BOUNDS = [[14.78, 73.50], [15.92, 74.50]]
 const WORLD_RING = [[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]
+const HEAT_GRADIENT = { 0.3: '#f59e0b', 0.65: '#f97316', 1.0: '#ef4444' }
 
 function buildSpotlightMask(boundary) {
   const geom = boundary.features?.[0]?.geometry ?? boundary.geometry
@@ -26,8 +19,15 @@ function buildSpotlightMask(boundary) {
   return { type: 'Polygon', coordinates: [WORLD_RING, ...outerRings] }
 }
 
-export default function MapView({ reports, mode, onSelect, focus, resetKey }) {
-  const el = useRef(), map = useRef(), layer = useRef(), borderLayer = useRef()
+function createHeatLayer(points, options) {
+  if (typeof leafletHeat.HeatLayer === 'function') return new leafletHeat.HeatLayer(points, options)
+  if (typeof L.heatLayer === 'function') return L.heatLayer(points, options)
+  throw new Error('leaflet.heat could not be initialized')
+}
+
+export default function MapView({ reports, mode, heatmap, onSelect, focus, resetKey }) {
+  const el = useRef(), map = useRef(), layer = useRef(), borderLayer = useRef(), heatLayer = useRef()
+
   useEffect(() => {
     map.current = L.map(el.current, {
       center: [15.36, 74.00],
@@ -40,12 +40,20 @@ export default function MapView({ reports, mode, onSelect, focus, resetKey }) {
     })
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(map.current)
 
-    const backdropPane = map.current.createPane('goa-backdrop')
-    backdropPane.style.zIndex = 350
-    backdropPane.style.pointerEvents = 'none'
+    const maskPane = map.current.createPane('goa-mask')
+    maskPane.style.zIndex = 350
+    maskPane.style.pointerEvents = 'none'
+
+    const heatPane = map.current.createPane('heatmap')
+    heatPane.style.zIndex = 370
+    heatPane.style.pointerEvents = 'none'
+
+    const borderPane = map.current.createPane('goa-border')
+    borderPane.style.zIndex = 390
+    borderPane.style.pointerEvents = 'none'
 
     L.geoJSON(buildSpotlightMask(goaBoundary), {
-      pane: 'goa-backdrop',
+      pane: 'goa-mask',
       stroke: false,
       fillColor: '#050608',
       fillOpacity: 0.72,
@@ -53,7 +61,7 @@ export default function MapView({ reports, mode, onSelect, focus, resetKey }) {
     }).addTo(map.current)
 
     L.geoJSON(goaBoundary, {
-      pane: 'goa-backdrop',
+      pane: 'goa-border',
       fill: false,
       color: '#ff6b00',
       weight: 10,
@@ -62,7 +70,7 @@ export default function MapView({ reports, mode, onSelect, focus, resetKey }) {
     }).addTo(map.current)
 
     const goaBorderLayer = L.geoJSON(goaBoundary, {
-      pane: 'goa-backdrop',
+      pane: 'goa-border',
       fill: false,
       color: '#ff6b00',
       weight: 3.5,
@@ -73,26 +81,61 @@ export default function MapView({ reports, mode, onSelect, focus, resetKey }) {
 
     map.current.fitBounds(goaBorderLayer.getBounds(), { padding: [24, 24] })
     layer.current = L.layerGroup().addTo(map.current)
-    return () => map.current.remove()
+    return () => {
+      if (heatLayer.current) { heatLayer.current.remove(); heatLayer.current = null }
+      map.current.remove()
+    }
   }, [])
 
   useEffect(() => {
     layer.current.clearLayers()
+    const groups = groupReportsByRadius(reports, 250)
     if (mode === 'live') {
-      for (const r of reports) {
-        const herd = r.count >= 3, size = herd ? 34 : 28
-        L.marker([r.lat, r.lng], { title: `${r.count} cattle, ${r.area}`, icon: L.divIcon({ className: '', iconSize: [size, size], html: `<div class="pin ${herd ? 'herd' : ''}" style="width:${size}px;height:${size}px">${Number(r.count)}</div>` }) })
-          .on('click', () => onSelect(r.id)).addTo(layer.current)
+      for (const g of groups) {
+        const n = g.riderCount, hot = n >= 3, size = hot ? 34 : 28
+        L.marker([g.lat, g.lng], {
+          title: `${n} ${n === 1 ? 'rider' : 'riders'} reported, ${g.area}`,
+          icon: L.divIcon({
+            className: '',
+            iconSize: [size, size],
+            html: `<div class="pin ${hot ? 'hot' : ''}" style="width:${size}px;height:${size}px">${n}</div>`,
+          }),
+        }).on('click', () => onSelect(g.id)).addTo(layer.current)
       }
     } else {
-      for (const c of cluster(reports)) {
-        const n = c.items.length, color = n >= 3 ? '#ff2e2e' : '#ff6b00'
-        L.circle([c.lat, c.lng], { radius: 180 + Math.min(n, 10) * 60, stroke: false, fillColor: color, fillOpacity: 0.18 }).addTo(layer.current)
-        L.circleMarker([c.lat, c.lng], { radius: 6 + Math.min(n, 10), color, fillOpacity: 0.7 })
-          .bindTooltip(`${n} report${n > 1 ? 's' : ''} this week`).on('click', () => onSelect(c.items[0].id)).addTo(layer.current)
+      for (const g of groups) {
+        const n = g.riderCount, color = n >= 3 ? '#ff2e2e' : '#ff6b00'
+        L.circle([g.lat, g.lng], { radius: 180 + Math.min(n, 10) * 60, stroke: false, fillColor: color, fillOpacity: 0.18 }).addTo(layer.current)
+        L.circleMarker([g.lat, g.lng], { radius: 6 + Math.min(n, 10), color, fillOpacity: 0.7 })
+          .bindTooltip(`${n} rider report${n === 1 ? '' : 's'} this week`)
+          .on('click', () => onSelect(g.id))
+          .addTo(layer.current)
       }
     }
   }, [reports, mode, onSelect])
+
+  useEffect(() => {
+    if (heatLayer.current) {
+      heatLayer.current.remove()
+      heatLayer.current = null
+    }
+    if (!heatmap || !reports.length || !map.current) return
+    const points = reports.map(r => [r.lat, r.lng, 1])
+    heatLayer.current = createHeatLayer(points, {
+      pane: 'heatmap',
+      radius: 28,
+      blur: 20,
+      maxZoom: 16,
+      minOpacity: 0.35,
+      gradient: HEAT_GRADIENT,
+    }).addTo(map.current)
+    return () => {
+      if (heatLayer.current) {
+        heatLayer.current.remove()
+        heatLayer.current = null
+      }
+    }
+  }, [reports, heatmap])
 
   useEffect(() => { if (focus) map.current.flyTo([focus.lat, focus.lng], 14) }, [focus])
   useEffect(() => {

@@ -14,12 +14,14 @@ export default function Leaderboard({ reports, onClose, onPick }) {
         <h2 className="text-lg font-extrabold">Hotspot Leaderboard</h2>
         <button aria-label="Close" onClick={onClose}><X size={20} /></button>
       </div>
-      <p className="mb-3 text-sm text-zinc-400">Reports in the last 7 days</p>
+      <p className="mb-3 text-sm text-zinc-400">Rider reports in the last 7 days</p>
       {!rows.length && <p className="text-sm">No reports yet this week.</p>}
       <ol>{rows.map((a, i) => (
         <li key={a.name}>
           <button onClick={() => onPick(a)} className="flex w-full items-center gap-3 border-b border-white/10 py-3 text-left transition hover:text-cow">
-            <span className="w-5 text-zinc-500">{i + 1}</span><span className="flex-1 font-medium">{a.name}</span><b className="text-cow">{a.n}</b>
+            <span className="w-5 text-zinc-500">{i + 1}</span>
+            <span className="flex-1 font-medium">{a.name}</span>
+            <b className="text-cow">{a.n}</b>
           </button>
         </li>
       ))}</ol>

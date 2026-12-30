@@ -26,34 +26,52 @@ async function download(id) {
   return { buffer: Buffer.from(await file.arrayBuffer()), mime: mime_type || 'image/jpeg' }
 }
 
+const VERIFY_PROMPT = `You are a strict road-safety image verifier for Goa, India.
+Analyze the image and return ONLY valid JSON: {"is_cattle": true} or {"is_cattle": false}.
+
+Return {"is_cattle": true} ONLY if:
+- This is a real, genuine camera photograph (not a drawing, cartoon, clipart, AI art, or toy), AND
+- At least one live cow, bull, calf, or buffalo is clearly visible on or directly alongside a road, street, highway, or public roadside.
+
+Return {"is_cattle": false} if:
+- The image is an illustration, clipart, meme, screenshot, or a photo taken of another phone/laptop/TV screen.
+- No cattle are clearly visible, or the image is too blurry/dark to confirm.`
+
 async function verify({ buffer, mime }) {
   const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
     body: JSON.stringify({
       contents: [{ parts: [
-        { text: 'Does this photo show stray cattle (cows, bulls, buffaloes or calves)? Ignore drawings, toys and pictures of screens. Reply as JSON: {"is_cattle": boolean, "count": integer}.' },
+        { text: VERIFY_PROMPT },
         { inline_data: { mime_type: mime, data: buffer.toString('base64') } }
       ] }],
-      generationConfig: { responseMimeType: 'application/json' }
+      generationConfig: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: 'OBJECT',
+          properties: { is_cattle: { type: 'BOOLEAN' } },
+          required: ['is_cattle']
+        }
+      }
     })
   })
   if (!res.ok) throw new Error(`Gemini ${res.status}: ${await res.text()}`)
   const json = await res.json()
   const out = JSON.parse(json.candidates?.[0]?.content?.parts?.[0]?.text || '{}')
-  return { isCattle: out.is_cattle === true, count: Math.min(100, Math.max(1, Math.round(Number(out.count)) || 1)) }
+  return out.is_cattle === true
 }
 
 async function onImage(s, from, msg) {
   const media = await download(msg.image.id)
-  const { isCattle, count } = await verify(media)
+  const isCattle = await verify(media)
   if (!isCattle) return say(from, 'I could not spot stray cattle in that photo. Please send a clear photo of the cattle on the road.')
   const path = `${randomUUID()}.${media.mime.includes('png') ? 'png' : 'jpg'}`
   must(await s.storage.from('cattle-photos').upload(path, media.buffer, { contentType: media.mime }))
   const photo_url = s.storage.from('cattle-photos').getPublicUrl(path).data.publicUrl
-  must(await s.from('pending_reports').upsert({ phone: from, photo_url, count, created_at: new Date().toISOString() }))
+  must(await s.from('pending_reports').upsert({ phone: from, photo_url, count: 1, created_at: new Date().toISOString() }))
   await send(from, { type: 'interactive', interactive: {
     type: 'location_request_message',
-    body: { text: `Detected ${count} cattle. Tap below to pin the road location:` },
+    body: { text: 'Stray cattle spotted. Tap below to pin the road location:' },
     action: { name: 'send_location' }
   } })
 }
@@ -65,8 +83,8 @@ async function email(zone, r) {
     const when = new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
     await mail.sendMail({
       from: `GaiRakshak <${process.env.GMAIL_USER}>`, to: zone.email,
-      subject: `Stray cattle reported near ${zone.name} (${r.count})`,
-      html: `<h2>Stray cattle near ${zone.name}</h2><p><b>Count:</b> ${r.count}<br><b>Reported:</b> ${when} IST</p><p><a href="${pin}">Open the pin in Google Maps</a></p><img src="${r.photo_url}" alt="Reported cattle" style="max-width:100%">`
+      subject: `Stray cattle reported near ${zone.name}`,
+      html: `<h2>Stray cattle near ${zone.name}</h2><p><b>Reported:</b> ${when} IST</p><p><a href="${pin}">Open the pin in Google Maps</a></p><img src="${r.photo_url}" alt="Reported cattle" style="max-width:100%">`
     })
   } catch (e) { console.error('Email failed', e.message) }
 }
@@ -78,20 +96,19 @@ async function onLocation(s, from, { latitude: lat, longitude: lng }) {
   if (!pending) return say(from, 'Please send a photo of the cattle first, then share the location.')
   try {
     if (lat < 14.85 || lat > 15.85 || lng < 73.65 || lng > 74.35) return await say(from, 'That location is outside Goa. Send the photo again and pin a spot in Goa.')
-    const recent = must(await s.from('reports').select('*').eq('status', 'active')
-      .gt('expires_at', new Date().toISOString()).gte('created_at', new Date(Date.now() - 30 * 60000).toISOString()))
-    const dup = recent.find(r => metres(lat, lng, r.lat, r.lng) <= 150)
-    let area
-    if (dup) {
-      area = dup.area
-      must(await s.from('reports').update({ confirmations: dup.confirmations + 1, expires_at: new Date(Date.parse(dup.expires_at) + 3 * 3600000).toISOString() }).eq('id', dup.id))
-    } else {
-      const zone = zones.reduce((a, b) => metres(lat, lng, a.lat, a.lng) <= metres(lat, lng, b.lat, b.lng) ? a : b)
-      area = metres(lat, lng, zone.lat, zone.lng) <= zone.radius_km * 1000 ? zone.name : `Near ${zone.name}`
-      const row = must(await s.from('reports').insert({ lat, lng, area, photo_url: pending.photo_url, count: pending.count, expires_at: new Date(Date.now() + 3 * 3600000).toISOString() }).select().single())
-      await email(zone, row)
-    }
-    await say(from, `${dup ? 'Already on the map, so we added your confirmation.' : 'Your pin is live.'}\nPanchayat area: ${area}\n${process.env.MAP_URL}`)
+    const nowMs = Date.now()
+    const active = must(await s.from('reports').select('*').eq('status', 'active').gt('expires_at', new Date(nowMs).toISOString()))
+    const recentDup = active.some(r => Date.parse(r.created_at) >= nowMs - 30 * 60000 && metres(lat, lng, r.lat, r.lng) <= 150)
+    const zone = zones.reduce((a, b) => metres(lat, lng, a.lat, a.lng) <= metres(lat, lng, b.lat, b.lng) ? a : b)
+    const area = metres(lat, lng, zone.lat, zone.lng) <= zone.radius_km * 1000 ? zone.name : `Near ${zone.name}`
+    const row = must(await s.from('reports').insert({
+      lat, lng, area, photo_url: pending.photo_url, count: pending.count ?? 1,
+      expires_at: new Date(nowMs + 3 * 3600000).toISOString()
+    }).select().single())
+    if (!recentDup) await email(zone, row)
+    const nearbyCount = active.filter(r => metres(lat, lng, r.lat, r.lng) <= 250).length + 1
+    const riderText = nearbyCount === 1 ? '1 rider' : `${nearbyCount} riders`
+    await say(from, `Your pin is live. ${riderText} reported this spot.\nPanchayat area: ${area}\n${process.env.MAP_URL}`)
   } catch (e) {
     await s.from('pending_reports').upsert(pending)
     throw e

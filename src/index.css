@@ -6,71 +6,7 @@ html,body,#root{height:100%;margin:0;background:#08080a;color:#f4f4f5;font-famil
 .leaflet-container{background:#0b0d12;font-family:inherit}
 .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) grayscale(82%) brightness(88%) contrast(96%)}
 .pin{--c:#ff6b00;position:relative;display:grid;place-items:center;border-radius:50%;background:var(--c);color:#08080a;font-weight:800;font-size:14px;box-shadow:0 0 18px 4px var(--c)}
-.pin.herd{--c:#ff2e2e}
+.pin.hot{--c:#ff2e2e}
 .pin::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{to{transform:scale(2.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pin::after{animation:none}}
-
-html,
-body,
-#root {
-    height: 100%;
-    margin: 0;
-    background: #08080a;
-    color: #f4f4f5;
-    font-family: 'Anek Latin', system-ui, sans-serif
-}
-
-.glass {
-    background: rgba(18, 18, 22, .82);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, .1)
-}
-
-.leaflet-container {
-    background: #0b0d12;
-    font-family: inherit
-}
-
-.leaflet-tile-pane {
-    filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(94%) saturate(65%)
-}
-
-.pin {
-    --c: #ff6b00;
-    position: relative;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--c);
-    color: #08080a;
-    font-weight: 800;
-    font-size: 14px;
-    box-shadow: 0 0 18px 4px var(--c)
-}
-
-.pin.herd {
-    --c: #ff2e2e
-}
-
-.pin::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 2px solid var(--c);
-    animation: pulse 1.8s ease-out infinite
-}
-
-@keyframes pulse {
-    to {
-        transform: scale(2.4);
-        opacity: 0
-    }
-}
-
-@media (prefers-reduced-motion:reduce) {
-    .pin::after {
-        animation: none
-    }
-}

@@ -3,11 +3,12 @@ import Header from './components/Header.jsx'
 import MapView from './components/MapView.jsx'
 import DetailSheet from './components/DetailSheet.jsx'
 import Leaderboard from './components/Leaderboard.jsx'
-import { supabase, isLive } from './lib.js'
+import { groupReportsByRadius, isLive, supabase } from './lib.js'
 
 export default function App() {
   const [reports, setReports] = useState([])
   const [mode, setMode] = useState('live')
+  const [heatmap, setHeatmap] = useState(false)
   const [selected, setSelected] = useState(null)
   const [board, setBoard] = useState(false)
   const [focus, setFocus] = useState(null)
@@ -37,14 +38,25 @@ export default function App() {
 
   const live = reports.filter(r => isLive(r, now))
   const week = reports.filter(r => Date.parse(r.created_at) > now - 7 * 86400000)
-  const current = reports.find(r => r.id === selected)
+  const visibleReports = mode === 'live' ? live : week
+  const liveGroups = groupReportsByRadius(live, 250)
+  const visibleGroups = mode === 'live' ? liveGroups : groupReportsByRadius(week, 250)
+  const current = selected ? visibleGroups.find(g => g.id === selected || g.items.some(r => r.id === selected)) : null
 
   return (
     <main className="relative h-full overflow-hidden">
-      <MapView mode={mode} reports={mode === 'live' ? live : week} onSelect={setSelected} focus={focus} resetKey={resetKey} />
-      <Header count={live.length} mode={mode} setMode={m => { setMode(m); setSelected(null) }} openBoard={() => setBoard(b => !b)} onReset={() => { setFocus(null); setResetKey(k => k + 1) }} />
+      <MapView mode={mode} reports={visibleReports} heatmap={heatmap} onSelect={setSelected} focus={focus} resetKey={resetKey} />
+      <Header
+        count={liveGroups.length}
+        mode={mode}
+        setMode={m => { setMode(m); setSelected(null) }}
+        openBoard={() => setBoard(b => !b)}
+        onReset={() => { setFocus(null); setResetKey(k => k + 1) }}
+        heatmap={heatmap}
+        onToggleHeatmap={() => setHeatmap(h => !h)}
+      />
       {board && <Leaderboard reports={week} onClose={() => setBoard(false)} onPick={r => { setFocus({ ...r }); setMode('hot'); setSelected(null); setBoard(false) }} />}
-      {current && <DetailSheet key={current.id} report={current} now={now} onClose={() => setSelected(null)} reload={load} />}
+      {current && <DetailSheet key={current.id} group={current} now={now} onClose={() => setSelected(null)} reload={load} />}
       {!current && (error || (mode === 'live' && !live.length)) && (
         <p role="status" className="glass absolute bottom-10 left-1/2 z-[1000] w-[90%] max-w-sm -translate-x-1/2 rounded-2xl p-4 text-center">
           {error || 'No cattle reported right now. Spot some? Report on WhatsApp.'}
