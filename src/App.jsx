@@ -1,0 +1,55 @@
+import { useCallback, useEffect, useState } from 'react'
+import Header from './components/Header.jsx'
+import MapView from './components/MapView.jsx'
+import DetailSheet from './components/DetailSheet.jsx'
+import Leaderboard from './components/Leaderboard.jsx'
+import { supabase, isLive } from './lib.js'
+
+export default function App() {
+  const [reports, setReports] = useState([])
+  const [mode, setMode] = useState('live')
+  const [selected, setSelected] = useState(null)
+  const [board, setBoard] = useState(false)
+  const [focus, setFocus] = useState(null)
+  const [resetKey, setResetKey] = useState(0)
+  const [error, setError] = useState(supabase ? '' : 'Map data is not connected. Add the Supabase variables and redeploy.')
+  const [now, setNow] = useState(Date.now())
+
+  const load = useCallback(async () => {
+    if (!supabase) return
+    // Active pins can be older than 7 days if people keep confirming them.
+    const since = new Date(Date.now() - 7 * 86400000).toISOString()
+    const { data, error } = await supabase.from('reports').select('*')
+      .or(`created_at.gte.${since},expires_at.gt.${new Date().toISOString()}`)
+      .order('created_at', { ascending: false }).limit(1000)
+    if (error) return setError('Could not load reports. Retrying shortly.')
+    setError(''); setReports(data); setNow(Date.now())
+  }, [])
+
+  useEffect(() => {
+    load()
+    const timer = setInterval(() => { setNow(Date.now()); load() }, 30000)
+    const channel = supabase?.channel('reports')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'reports' }, load)
+      .subscribe(status => status === 'SUBSCRIBED' && load())
+    return () => { clearInterval(timer); if (channel) supabase.removeChannel(channel) }
+  }, [load])
+
+  const live = reports.filter(r => isLive(r, now))
+  const week = reports.filter(r => Date.parse(r.created_at) > now - 7 * 86400000)
+  const current = reports.find(r => r.id === selected)
+
+  return (
+    <main className="relative h-full overflow-hidden">
+      <MapView mode={mode} reports={mode === 'live' ? live : week} onSelect={setSelected} focus={focus} resetKey={resetKey} />
+      <Header count={live.length} mode={mode} setMode={m => { setMode(m); setSelected(null) }} openBoard={() => setBoard(b => !b)} onReset={() => { setFocus(null); setResetKey(k => k + 1) }} />
+      {board && <Leaderboard reports={week} onClose={() => setBoard(false)} onPick={r => { setFocus({ ...r }); setMode('hot'); setSelected(null); setBoard(false) }} />}
+      {current && <DetailSheet key={current.id} report={current} now={now} onClose={() => setSelected(null)} reload={load} />}
+      {!current && (error || (mode === 'live' && !live.length)) && (
+        <p role="status" className="glass absolute bottom-10 left-1/2 z-[1000] w-[90%] max-w-sm -translate-x-1/2 rounded-2xl p-4 text-center">
+          {error || 'No cattle reported right now. Spot some? Report on WhatsApp.'}
+        </p>
+      )}
+    </main>
+  )
+}
