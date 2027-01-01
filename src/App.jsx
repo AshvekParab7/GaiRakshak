@@ -3,9 +3,13 @@ import Header from './components/Header.jsx'
 import MapView from './components/MapView.jsx'
 import DetailSheet from './components/DetailSheet.jsx'
 import Leaderboard from './components/Leaderboard.jsx'
+import Report from './pages/Report.jsx'
 import { groupReportsByRadius, isLive, supabase } from './lib.js'
 
+const getPath = () => window.location.pathname.replace(/\/+$/, '') || '/'
+
 export default function App() {
+  const [route, setRoute] = useState(getPath)
   const [reports, setReports] = useState([])
   const [mode, setMode] = useState('live')
   const [heatmap, setHeatmap] = useState(false)
@@ -15,6 +19,17 @@ export default function App() {
   const [resetKey, setResetKey] = useState(0)
   const [error, setError] = useState(supabase ? '' : 'Map data is not connected. Add the Supabase variables and redeploy.')
   const [now, setNow] = useState(Date.now())
+
+  const navigate = useCallback(to => {
+    window.history.pushState({}, '', to)
+    setRoute(getPath())
+  }, [])
+
+  useEffect(() => {
+    const onPop = () => setRoute(getPath())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
 
   const load = useCallback(async () => {
     if (!supabase) return
@@ -36,6 +51,11 @@ export default function App() {
     return () => { clearInterval(timer); if (channel) supabase.removeChannel(channel) }
   }, [load])
 
+  if (route === '/report') {
+    const token = new URLSearchParams(window.location.search).get('token') || ''
+    return <Report token={token} onDone={() => { load(); navigate('/') }} onBack={() => navigate('/')} />
+  }
+
   const live = reports.filter(r => isLive(r, now))
   const week = reports.filter(r => Date.parse(r.created_at) > now - 7 * 86400000)
   const visibleReports = mode === 'live' ? live : week
@@ -54,12 +74,13 @@ export default function App() {
         onReset={() => { setFocus(null); setResetKey(k => k + 1) }}
         heatmap={heatmap}
         onToggleHeatmap={() => setHeatmap(h => !h)}
+        onReport={() => navigate('/report')}
       />
       {board && <Leaderboard reports={week} onClose={() => setBoard(false)} onPick={r => { setFocus({ ...r }); setMode('hot'); setSelected(null); setBoard(false) }} />}
       {current && <DetailSheet key={current.id} group={current} now={now} onClose={() => setSelected(null)} reload={load} />}
       {!current && (error || (mode === 'live' && !live.length)) && (
         <p role="status" className="glass absolute bottom-10 left-1/2 z-[1000] w-[90%] max-w-sm -translate-x-1/2 rounded-2xl p-4 text-center">
-          {error || 'No cattle reported right now. Spot some? Report on WhatsApp.'}
+          {error || 'No cattle reported right now. Spot some? Tap Report above.'}
         </p>
       )}
     </main>

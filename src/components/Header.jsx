@@ -1,6 +1,6 @@
-import { Flame, LocateFixed, MessageCircle, Trophy } from 'lucide-react'
+import { Camera, Flame, LocateFixed, MessageCircle, Trophy } from 'lucide-react'
 
-export default function Header({ count, mode, setMode, openBoard, onReset, heatmap, onToggleHeatmap }) {
+export default function Header({ count, mode, setMode, openBoard, onReset, heatmap, onToggleHeatmap, onReport }) {
   return (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-[1000] flex flex-col items-start gap-2 p-3" style={{ paddingTop: 'max(.75rem, env(safe-area-inset-top))' }}>
       <div className="glass pointer-events-auto flex w-full flex-wrap items-center gap-3 rounded-2xl px-4 py-3">
@@ -10,7 +10,8 @@ export default function Header({ count, mode, setMode, openBoard, onReset, heatm
         </div>
         <span className="rounded-full border border-cow/50 px-3 py-1 text-sm font-bold text-cow">{count} live</span>
         <button onClick={openBoard} className="flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-sm transition hover:bg-white/10"><Trophy size={16} />Hotspot Leaderboard</button>
-        <a href={`https://wa.me/${import.meta.env.VITE_BOT_PHONE || ''}?text=cow`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-xl bg-cow px-3 py-2 text-sm font-bold text-ink transition hover:brightness-110"><MessageCircle size={16} />Report on WhatsApp</a>
+        <a href={`https://wa.me/${import.meta.env.VITE_BOT_PHONE || ''}?text=cow`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-sm transition hover:bg-white/10"><MessageCircle size={16} />WhatsApp</a>
+        <button onClick={onReport} className="flex items-center gap-1.5 rounded-xl bg-cow px-3.5 py-2 text-sm font-bold text-ink transition hover:brightness-110"><Camera size={16} />Report</button>
       </div>
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">

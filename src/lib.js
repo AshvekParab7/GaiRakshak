@@ -4,6 +4,23 @@ const url = import.meta.env.VITE_SUPABASE_URL, key = import.meta.env.VITE_SUPABA
 export const supabase = url && key ? createClient(url, key) : null
 export const isLive = (r, now) => r.status === 'active' && Date.parse(r.expires_at) > now
 
+export function isInGoa(lat, lng) {
+  return Number.isFinite(lat) && Number.isFinite(lng) && lat >= 14.75 && lat <= 15.85 && lng >= 73.65 && lng <= 74.38
+}
+
+export function getDeviceId() {
+  try {
+    let id = localStorage.getItem('gairakshak_device_id')
+    if (!id) {
+      id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+      localStorage.setItem('gairakshak_device_id', id)
+    }
+    return id
+  } catch {
+    return ''
+  }
+}
+
 export function ago(t, now) {
   const m = Math.max(0, Math.floor((now - Date.parse(t)) / 60000))
   const [n, u] = m < 60 ? [m, 'min'] : m < 1440 ? [Math.floor(m / 60), 'hour'] : [Math.floor(m / 1440), 'day']
