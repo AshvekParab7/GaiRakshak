@@ -1,21 +1,30 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { createClient } from '@supabase/supabase-js'
 import nodemailer from 'nodemailer'
+import { findVillageForCoords, haversineMetres } from '../src/utils/villageLookup.js'
 
-const zones = JSON.parse(readFileSync(new URL('../data/panchayats.json', import.meta.url), 'utf8'))
+const panchayats = JSON.parse(readFileSync(new URL('../data/panchayats.json', import.meta.url), 'utf8'))
+const villagesGeoJson = JSON.parse(
+  readFileSync(path.join(process.cwd(), 'public/data/goa-villages.geojson'), 'utf8')
+)
 
 export const db = () => createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
-
-export function metres(aLat, aLng, bLat, bLng) {
-  const r = Math.PI / 180
-  const h = Math.sin((bLat - aLat) * r / 2) ** 2 + Math.cos(aLat * r) * Math.cos(bLat * r) * Math.sin((bLng - aLng) * r / 2) ** 2
-  return 12742000 * Math.asin(Math.sqrt(h))
-}
+export const metres = haversineMetres
 
 export function must({ data, error }) {
   if (error) throw error
   return data
+}
+
+export function isAdminAuthorized(request) {
+  const secret = process.env.ADMIN_SECRET
+  const provided = request.headers.get('x-admin-key') || ''
+  if (!secret || !provided) return false
+  const expectedBuf = Buffer.from(secret)
+  const gotBuf = Buffer.from(provided)
+  return gotBuf.length === expectedBuf.length && timingSafeEqual(gotBuf, expectedBuf)
 }
 
 export function isInGoa(lat, lng) {
@@ -26,10 +35,32 @@ export function mapBaseUrl() {
   return (process.env.MAP_URL || '').replace(/\/+$/, '')
 }
 
-export function findPanchayat(lat, lng) {
-  const zone = zones.reduce((a, b) => metres(lat, lng, a.lat, a.lng) <= metres(lat, lng, b.lat, b.lng) ? a : b)
-  const area = metres(lat, lng, zone.lat, zone.lng) <= zone.radius_km * 1000 ? zone.name : `Near ${zone.name}`
-  return { zone, area }
+function normalizePanchayatKey(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/\bsattari\b/g, 'satari')
+    .replace(/[.'’]/g, '')
+    .replace(/-/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function findPanchayatEmail(villageName, subDist) {
+  const vNorm = normalizePanchayatKey(villageName)
+  const tNorm = normalizePanchayatKey(subDist)
+  const match =
+    (vNorm && tNorm && panchayats.byVillageTaluka?.[`${vNorm}|${tNorm}`]) ||
+    (vNorm && panchayats.byVillage?.[vNorm]) ||
+    null
+  if (match?.email) return { email: match.email, panchayat: match.panchayat }
+  return {
+    email: process.env.DEFAULT_ALERT_EMAIL || process.env.GMAIL_USER || '',
+    panchayat: villageName || 'Goa',
+  }
+}
+
+export function findVillage(lat, lng) {
+  return findVillageForCoords(lat, lng, villagesGeoJson)
 }
 
 const graph = () => `https://graph.facebook.com/${process.env.WA_API_VERSION || 'v27.0'}`
@@ -76,21 +107,70 @@ export function verifyReportToken(token) {
   }
 }
 
-export async function notifyPanchayat(zone, r) {
+export async function notifyPanchayat({
+  recipientEmail,
+  panchayatName,
+  village,
+  reports24h,
+  uniqueReporters,
+  isEscalation,
+}) {
+  const gmailUser = process.env.GMAIL_USER
+  const gmailPass = process.env.GMAIL_APP_PASSWORD
+  const actualTarget = recipientEmail || process.env.DEFAULT_ALERT_EMAIL || gmailUser
+  const isTestMode = process.env.EMAIL_TEST_MODE === 'true'
+  const to = isTestMode ? gmailUser : actualTarget
+
+  if (!gmailUser || !gmailPass || !to) {
+    console.warn('Skipping Panchayat alert email: GMAIL_USER, GMAIL_APP_PASSWORD, or recipient missing')
+    return false
+  }
+
   try {
     const mail = nodemailer.createTransport({
       service: 'gmail',
-      auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },
+      auth: { user: gmailUser, pass: gmailPass },
       connectionTimeout: 8000,
       socketTimeout: 10000,
     })
-    const pin = `https://www.google.com/maps?q=${r.lat},${r.lng}`
-    const when = new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+    const latest = reports24h[0]
+    const totalReports = reports24h.length
+    const place = village?.subDist ? `${village.name} (${village.subDist})` : (village?.name || latest?.area || 'Goa')
+    const label = isEscalation ? 'Escalation alert' : 'Stray cattle alert'
+    const baseSubject = `${label}: ${uniqueReporters} riders reported cattle in ${place}`
+    const subject = isTestMode ? `[TEST - Target: ${actualTarget}] ${baseSubject}` : baseSubject
+
+    const pinsHtml = reports24h
+      .slice(0, 5)
+      .map((r, idx) => {
+        const when = new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+        const mapLink = `https://www.google.com/maps?q=${r.lat},${r.lng}`
+        return `<li><a href="${mapLink}">Spot #${idx + 1} (${Number(r.lat).toFixed(5)}, ${Number(r.lng).toFixed(5)})</a> — ${when} IST</li>`
+      })
+      .join('')
+
+    const photosHtml = [...new Set(reports24h.map(r => r.photo_url).filter(Boolean))]
+      .slice(0, 4)
+      .map((url, idx) => `<img src="${url}" alt="Reported cattle ${idx + 1}" style="max-width:100%;margin-top:8px;border-radius:8px">`)
+      .join('')
+
     await mail.sendMail({
-      from: `GaiRakshak <${process.env.GMAIL_USER}>`,
-      to: zone.email,
-      subject: `Stray cattle reported near ${zone.name}`,
-      html: `<h2>Stray cattle near ${zone.name}</h2><p><b>Reported:</b> ${when} IST</p><p><a href="${pin}">Open the pin in Google Maps</a></p><img src="${r.photo_url}" alt="Reported cattle" style="max-width:100%">`,
+      from: `GaiRakshak Goa <${gmailUser}>`,
+      to,
+      subject,
+      html: `<h2>${label} — ${place}</h2>
+        <p><b>Panchayat:</b> ${panchayatName || place}<br>
+        <b>Village:</b> ${village?.name || place}<br>
+        <b>Unique riders (last 24h):</b> ${uniqueReporters}<br>
+        <b>Total reports (last 24h):</b> ${totalReports}</p>
+        <h3>Reported Locations</h3>
+        <ul>${pinsHtml}</ul>
+        <h3>Live Camera Photos</h3>
+        ${photosHtml}`,
     })
-  } catch (e) { console.error('Email failed', e.message) }
+    return true
+  } catch (e) {
+    console.error('Email failed', e.message)
+    return false
+  }
 }

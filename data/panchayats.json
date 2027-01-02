@@ -1,8 +1,1546 @@
-[
- {"name":"Panaji","lat":15.4909,"lng":73.8278,"radius_km":4,"email":"ashvekparab2006@gmail.com"},
- {"name":"Porvorim","lat":15.5300,"lng":73.8200,"radius_km":4,"email":"ashvekparab2006@gmail.com"},
- {"name":"Mapusa","lat":15.5937,"lng":73.8142,"radius_km":5,"email":"ashvekparab2006@gmail.com"},
- {"name":"Calangute","lat":15.5439,"lng":73.7553,"radius_km":4,"email":"ashvekparab2006@gmail.com"},
- {"name":"Margao","lat":15.2832,"lng":73.9862,"radius_km":6,"email":"ashvekparab2006@gmail.com"},
- {"name":"Ponda","lat":15.4027,"lng":74.0078,"radius_km":6,"email":"ashvekparab2006@gmail.com"}
-]
+{
+  "byVillage": {
+    "advalpal": {
+      "panchayat": "Advalpal",
+      "email": "vpadvalpal@gmail.com"
+    },
+    "agarwada chopdem": {
+      "panchayat": "Agarwada-Chopdem",
+      "email": "vpagarwadachopdem@gmail.com"
+    },
+    "agarwada": {
+      "panchayat": "Agarwada-Chopdem",
+      "email": "vpagarwadachopdem@gmail.com"
+    },
+    "chopdem": {
+      "panchayat": "Agarwada-Chopdem",
+      "email": "vpagarwadachopdem@gmail.com"
+    },
+    "agonda": {
+      "panchayat": "Agonda",
+      "email": "sarpanch.v.p.agonda@gmail.com"
+    },
+    "aldona": {
+      "panchayat": "Aldona",
+      "email": "vpaldona12@gmail.com"
+    },
+    "alorna": {
+      "panchayat": "Alorna",
+      "email": "vpalorna@gmail.com"
+    },
+    "ambaulim": {
+      "panchayat": "Ambaulim",
+      "email": "vp7ambaulim@gmail.com"
+    },
+    "ambelim": {
+      "panchayat": "Ambelim",
+      "email": "vpambelim@gmail.com"
+    },
+    "amona": {
+      "panchayat": "Amona",
+      "email": "vpamona@gmail.com"
+    },
+    "anjuna caisua": {
+      "panchayat": "Anjuna-Caisua",
+      "email": "rajeshnaiks@gmail.com"
+    },
+    "anjuna": {
+      "panchayat": "Anjuna-Caisua",
+      "email": "rajeshnaiks@gmail.com"
+    },
+    "caisua": {
+      "panchayat": "Anjuna-Caisua",
+      "email": "rajeshnaiks@gmail.com"
+    },
+    "aquem baixo": {
+      "panchayat": "Aquem-Baixo",
+      "email": "vpaquembaixo@gmail.com"
+    },
+    "aquem": {
+      "panchayat": "Aquem-Baixo",
+      "email": "vpaquembaixo@gmail.com"
+    },
+    "baixo": {
+      "panchayat": "Aquem-Baixo",
+      "email": "vpaquembaixo@gmail.com"
+    },
+    "arambol": {
+      "panchayat": "Arambol",
+      "email": "vparambol@gmail.com"
+    },
+    "arpora nagoa": {
+      "panchayat": "Arpora-Nagoa",
+      "email": "vparporanagoa@gmail.com"
+    },
+    "arpora": {
+      "panchayat": "Arpora-Nagoa",
+      "email": "vparporanagoa@gmail.com"
+    },
+    "nagoa": {
+      "panchayat": "Nagoa",
+      "email": "vpnagoasalcete96@gmail.com"
+    },
+    "assagao": {
+      "panchayat": "Assagao",
+      "email": "vpassagao@gmail.com"
+    },
+    "assolda": {
+      "panchayat": "Assolda",
+      "email": "vpassolda@gmail.com"
+    },
+    "assolna": {
+      "panchayat": "Assolna",
+      "email": "vpassolna@gmail.com"
+    },
+    "assonora": {
+      "panchayat": "Assonora",
+      "email": "karishmaghadi24@gmail.com"
+    },
+    "avedem cotombi chaifi": {
+      "panchayat": "Avedem-Cotombi-Chaifi",
+      "email": "vp.avedemcotombichaifi@gmail.com"
+    },
+    "avedem": {
+      "panchayat": "Avedem-Cotombi-Chaifi",
+      "email": "vp.avedemcotombichaifi@gmail.com"
+    },
+    "cotombi": {
+      "panchayat": "Avedem-Cotombi-Chaifi",
+      "email": "vp.avedemcotombichaifi@gmail.com"
+    },
+    "chaifi": {
+      "panchayat": "Avedem-Cotombi-Chaifi",
+      "email": "vp.avedemcotombichaifi@gmail.com"
+    },
+    "azossim mandur": {
+      "panchayat": "Azossim-Mandur",
+      "email": "vpazossimmandur@gmail.com"
+    },
+    "azossim": {
+      "panchayat": "Azossim-Mandur",
+      "email": "vpazossimmandur@gmail.com"
+    },
+    "mandur": {
+      "panchayat": "Azossim-Mandur",
+      "email": "vpazossimmandur@gmail.com"
+    },
+    "balli adnem": {
+      "panchayat": "Balli-Adnem",
+      "email": "vpballiadnem@gmail.com"
+    },
+    "balli": {
+      "panchayat": "Balli-Adnem",
+      "email": "vpballiadnem@gmail.com"
+    },
+    "adnem": {
+      "panchayat": "Balli-Adnem",
+      "email": "vpballiadnem@gmail.com"
+    },
+    "bandora": {
+      "panchayat": "Bandora",
+      "email": "vpbandora59@gmail.com"
+    },
+    "barcem quedem": {
+      "panchayat": "Barcem-Quedem",
+      "email": "barcem7vp@gmail.com"
+    },
+    "barcem": {
+      "panchayat": "Barcem-Quedem",
+      "email": "barcem7vp@gmail.com"
+    },
+    "quedem": {
+      "panchayat": "Barcem-Quedem",
+      "email": "barcem7vp@gmail.com"
+    },
+    "bastora": {
+      "panchayat": "Bastora",
+      "email": "villagepanchayatmoira@gmail.com"
+    },
+    "batim": {
+      "panchayat": "Batim",
+      "email": "vpbatim@gmail.com"
+    },
+    "betalbatim": {
+      "panchayat": "Betalbatim",
+      "email": "panchayatbetalbatim@gmail.com"
+    },
+    "betora nirankal": {
+      "panchayat": "Betora-Nirankal",
+      "email": "shetkarvinod82@gmail.com"
+    },
+    "betora": {
+      "panchayat": "Betora-Nirankal",
+      "email": "shetkarvinod82@gmail.com"
+    },
+    "nirankal": {
+      "panchayat": "Betora-Nirankal",
+      "email": "shetkarvinod82@gmail.com"
+    },
+    "betqui candola": {
+      "panchayat": "Betqui-Candola",
+      "email": "villagepanchayatbetquicandola@gmail.com"
+    },
+    "betqui": {
+      "panchayat": "Betqui-Candola",
+      "email": "villagepanchayatbetquicandola@gmail.com"
+    },
+    "candola": {
+      "panchayat": "Betqui-Candola",
+      "email": "villagepanchayatbetquicandola@gmail.com"
+    },
+    "bhati": {
+      "panchayat": "Bhati",
+      "email": "vpbhatisang@gmail.com"
+    },
+    "bhirondem": {
+      "panchayat": "Bhirondem",
+      "email": "vpbhironda@gmail.com"
+    },
+    "bhoma adcolna": {
+      "panchayat": "Bhoma-Adcolna",
+      "email": "vpbhomaadcolna@gmail.com"
+    },
+    "bhoma": {
+      "panchayat": "Bhoma-Adcolna",
+      "email": "vpbhomaadcolna@gmail.com"
+    },
+    "adcolna": {
+      "panchayat": "Bhoma-Adcolna",
+      "email": "vpbhomaadcolna@gmail.com"
+    },
+    "borim": {
+      "panchayat": "Borim",
+      "email": "vpborim@gmail.com"
+    },
+    "calangute": {
+      "panchayat": "Calangute",
+      "email": "panchayatparra@gmail.com"
+    },
+    "cana benaulim": {
+      "panchayat": "Cana-Benaulim",
+      "email": "villagepanchayatcanabenaulim@gmail.com"
+    },
+    "cana": {
+      "panchayat": "Cana-Benaulim",
+      "email": "villagepanchayatcanabenaulim@gmail.com"
+    },
+    "benaulim": {
+      "panchayat": "Cana-Benaulim",
+      "email": "villagepanchayatcanabenaulim@gmail.com"
+    },
+    "candolim": {
+      "panchayat": "Candolim",
+      "email": "vpcandolim@gmail.com"
+    },
+    "cansaulim arossim cuelim": {
+      "panchayat": "Cansaulim-Arossim-Cuelim",
+      "email": "vpcansaulim@gmail.com"
+    },
+    "cansaulim": {
+      "panchayat": "Cansaulim-Arossim-Cuelim",
+      "email": "vpcansaulim@gmail.com"
+    },
+    "arossim": {
+      "panchayat": "Cansaulim-Arossim-Cuelim",
+      "email": "vpcansaulim@gmail.com"
+    },
+    "cuelim": {
+      "panchayat": "Cansaulim-Arossim-Cuelim",
+      "email": "vpcansaulim@gmail.com"
+    },
+    "carambolim": {
+      "panchayat": "Carambolim",
+      "email": "v.p.carambolimgoa@gmail.com"
+    },
+    "carmona": {
+      "panchayat": "Carmona",
+      "email": "carmonapanchayat@gmail.com"
+    },
+    "casarvarnem": {
+      "panchayat": "Casarvarnem",
+      "email": "vpcasarvarnem14@gmail.com"
+    },
+    "caurem pirla": {
+      "panchayat": "Caurem-Pirla",
+      "email": "villagepanchayatcaurempirla@gmail.com"
+    },
+    "caurem": {
+      "panchayat": "Caurem-Pirla",
+      "email": "villagepanchayatcaurempirla@gmail.com"
+    },
+    "pirla": {
+      "panchayat": "Caurem-Pirla",
+      "email": "villagepanchayatcaurempirla@gmail.com"
+    },
+    "cavelossim": {
+      "panchayat": "Cavelossim",
+      "email": "mail.vpcavelossim@gmail.com"
+    },
+    "chandel hasapur": {
+      "panchayat": "Chandel Hasapur",
+      "email": "vpchandel16@gmail.com"
+    },
+    "chandel": {
+      "panchayat": "Chandel Hasapur",
+      "email": "vpchandel16@gmail.com"
+    },
+    "hasapur": {
+      "panchayat": "Chandel Hasapur",
+      "email": "vpchandel16@gmail.com"
+    },
+    "chandor cavorim": {
+      "panchayat": "Chandor-Cavorim",
+      "email": "chandorcavorim@gmail.com"
+    },
+    "chandor": {
+      "panchayat": "Chandor-Cavorim",
+      "email": "chandorcavorim@gmail.com"
+    },
+    "cavorim": {
+      "panchayat": "Chandor-Cavorim",
+      "email": "chandorcavorim@gmail.com"
+    },
+    "chicalim": {
+      "panchayat": "Chicalim",
+      "email": "vpchicalim@gmail.com"
+    },
+    "chicolna bogmalo": {
+      "panchayat": "Chicolna Bogmalo",
+      "email": "vpchicolnabogmalo@gmail.com"
+    },
+    "chicolna": {
+      "panchayat": "Chicolna Bogmalo",
+      "email": "vpchicolnabogmalo@gmail.com"
+    },
+    "bogmalo": {
+      "panchayat": "Chicolna Bogmalo",
+      "email": "vpchicolnabogmalo@gmail.com"
+    },
+    "chimbel": {
+      "panchayat": "Chimbel",
+      "email": "vpchimbel2016@gmail.com"
+    },
+    "chinchinim deussua": {
+      "panchayat": "Chinchinim-Deussua",
+      "email": "vpchinchinim@gmail.com"
+    },
+    "chinchinim": {
+      "panchayat": "Chinchinim-Deussua",
+      "email": "vpchinchinim@gmail.com"
+    },
+    "deussua": {
+      "panchayat": "Chinchinim-Deussua",
+      "email": "vpchinchinim@gmail.com"
+    },
+    "chodan madel": {
+      "panchayat": "Chodan-Madel",
+      "email": "chodanvpmadel02@gmail.com"
+    },
+    "chodan": {
+      "panchayat": "Chodan-Madel",
+      "email": "chodanvpmadel02@gmail.com"
+    },
+    "madel": {
+      "panchayat": "Chodan-Madel",
+      "email": "chodanvpmadel02@gmail.com"
+    },
+    "cola": {
+      "panchayat": "Cola",
+      "email": "kholapanchayat@gmail.com"
+    },
+    "collem sigao": {
+      "panchayat": "Collem-Sigao",
+      "email": "vpcollemsigao@gmail.com"
+    },
+    "collem": {
+      "panchayat": "Collem-Sigao",
+      "email": "vpcollemsigao@gmail.com"
+    },
+    "sigao": {
+      "panchayat": "Collem-Sigao",
+      "email": "vpcollemsigao@gmail.com"
+    },
+    "colva": {
+      "panchayat": "Colva",
+      "email": "vpcolva@gmail.com"
+    },
+    "colvale": {
+      "panchayat": "Colvale",
+      "email": "secretaryvpn@gmail.com"
+    },
+    "corgao": {
+      "panchayat": "Corgao",
+      "email": "vpcorgao@gmail.com"
+    },
+    "corlim": {
+      "panchayat": "Corlim",
+      "email": "vpcorlim123@gmail.com"
+    },
+    "cortalim": {
+      "panchayat": "Cortalim",
+      "email": "panchayatcortalim@gmail.com"
+    },
+    "cotigao": {
+      "panchayat": "Cotigao",
+      "email": "sarpanchv.p.cotigao@gmail.com"
+    },
+    "cotorem": {
+      "panchayat": "Cotorem",
+      "email": "vpcotorem@gmail.com"
+    },
+    "cudnem": {
+      "panchayat": "Cudnem",
+      "email": "v.p.cudnembicholim@gmail.com"
+    },
+    "cumbharjua": {
+      "panchayat": "Cumbharjua",
+      "email": "vpcumbarjua1@gmail.com"
+    },
+    "cundaim": {
+      "panchayat": "Cundaim",
+      "email": "vpcundaim44@gmail.com"
+    },
+    "curca bambolim talaulim": {
+      "panchayat": "Curca-Bambolim-Talaulim",
+      "email": "curca2011@gmail.com"
+    },
+    "curca": {
+      "panchayat": "Curca-Bambolim-Talaulim",
+      "email": "curca2011@gmail.com"
+    },
+    "bambolim": {
+      "panchayat": "Curca-Bambolim-Talaulim",
+      "email": "curca2011@gmail.com"
+    },
+    "talaulim": {
+      "panchayat": "Curca-Bambolim-Talaulim",
+      "email": "curca2011@gmail.com"
+    },
+    "curdi": {
+      "panchayat": "Curdi",
+      "email": "vpcurdi@gmail.com"
+    },
+    "curti khandepar": {
+      "panchayat": "Curti-Khandepar",
+      "email": "vpcurtikhandepar@gmail.com"
+    },
+    "curti": {
+      "panchayat": "Curti-Khandepar",
+      "email": "vpcurtikhandepar@gmail.com"
+    },
+    "khandepar": {
+      "panchayat": "Curti-Khandepar",
+      "email": "vpcurtikhandepar@gmail.com"
+    },
+    "curtorim": {
+      "panchayat": "Curtorim",
+      "email": "curtorimpanchayat@gmail.com"
+    },
+    "davorlim dicarpale": {
+      "panchayat": "Davorlim-Dicarpale",
+      "email": "vpdavorlimdicarpale@gmail.com"
+    },
+    "davorlim": {
+      "panchayat": "Davorlim-Dicarpale",
+      "email": "vpdavorlimdicarpale@gmail.com"
+    },
+    "dicarpale": {
+      "panchayat": "Davorlim-Dicarpale",
+      "email": "vpdavorlimdicarpale@gmail.com"
+    },
+    "dharbandora": {
+      "panchayat": "Dharbandora",
+      "email": "vpdharbandora@gmail.com"
+    },
+    "dhargalim": {
+      "panchayat": "Dhargalim",
+      "email": "francisdolphin@gmail.com"
+    },
+    "dongurali thane": {
+      "panchayat": "Dongurali-Thane",
+      "email": "vpdongurlithane@gmail.com"
+    },
+    "dongurali": {
+      "panchayat": "Dongurali-Thane",
+      "email": "vpdongurlithane@gmail.com"
+    },
+    "thane": {
+      "panchayat": "Dongurali-Thane",
+      "email": "vpdongurlithane@gmail.com"
+    },
+    "dramapur sirlim": {
+      "panchayat": "Dramapur-Sirlim",
+      "email": "vpdramapur@gmail.com"
+    },
+    "dramapur": {
+      "panchayat": "Dramapur-Sirlim",
+      "email": "vpdramapur@gmail.com"
+    },
+    "sirlim": {
+      "panchayat": "Dramapur-Sirlim",
+      "email": "vpdramapur@gmail.com"
+    },
+    "durbhat": {
+      "panchayat": "Durbhat",
+      "email": "durbhatvp@gmail.com"
+    },
+    "fatorpa quitol": {
+      "panchayat": "Fatorpa-Quitol",
+      "email": "fatorpa7vp@gmail.com"
+    },
+    "fatorpa": {
+      "panchayat": "Fatorpa-Quitol",
+      "email": "fatorpa7vp@gmail.com"
+    },
+    "quitol": {
+      "panchayat": "Fatorpa-Quitol",
+      "email": "fatorpa7vp@gmail.com"
+    },
+    "gaondongrem": {
+      "panchayat": "Gaondongrem",
+      "email": "sarpanchvpgaondongrem@gmail.com"
+    },
+    "golti navelim": {
+      "panchayat": "Golti-Navelim",
+      "email": "vpgoltimnavelim@gmail.com"
+    },
+    "golti": {
+      "panchayat": "Golti-Navelim",
+      "email": "vpgoltimnavelim@gmail.com"
+    },
+    "navelim": {
+      "panchayat": "Golti-Navelim",
+      "email": "vpgoltimnavelim@gmail.com"
+    },
+    "guirdolim": {
+      "panchayat": "Guirdolim",
+      "email": "guirdolim73@gmail.com"
+    },
+    "guirim": {
+      "panchayat": "Guirim",
+      "email": "guirimpanchayat@gmail.com"
+    },
+    "guleli": {
+      "panchayat": "Guleli",
+      "email": "vpguleli@gmail.com"
+    },
+    "harvalem": {
+      "panchayat": "Harvalem",
+      "email": "vpharvalem@gmail.com"
+    },
+    "honda": {
+      "panchayat": "Honda",
+      "email": "vphonda@gmail.com"
+    },
+    "ibrampur hankhane": {
+      "panchayat": "Ibrampur Hankhane",
+      "email": "ibrampurhankhane@gmail.com"
+    },
+    "ibrampur": {
+      "panchayat": "Ibrampur Hankhane",
+      "email": "ibrampurhankhane@gmail.com"
+    },
+    "hankhane": {
+      "panchayat": "Ibrampur Hankhane",
+      "email": "ibrampurhankhane@gmail.com"
+    },
+    "kalay": {
+      "panchayat": "Kalay",
+      "email": "vpk.601204@gmail.com"
+    },
+    "karapur sarvan": {
+      "panchayat": "Karapur Sarvan",
+      "email": "vpkarapur789@gmail.com"
+    },
+    "karapur": {
+      "panchayat": "Karapur Sarvan",
+      "email": "vpkarapur789@gmail.com"
+    },
+    "sarvan": {
+      "panchayat": "Karapur Sarvan",
+      "email": "vpkarapur789@gmail.com"
+    },
+    "khajne amere poroscadem": {
+      "panchayat": "Khajne Amere Poroscadem",
+      "email": "villagepanchayatkap@gmail.com"
+    },
+    "khajne": {
+      "panchayat": "Khajne Amere Poroscadem",
+      "email": "villagepanchayatkap@gmail.com"
+    },
+    "amere": {
+      "panchayat": "Khajne Amere Poroscadem",
+      "email": "villagepanchayatkap@gmail.com"
+    },
+    "poroscadem": {
+      "panchayat": "Khajne Amere Poroscadem",
+      "email": "villagepanchayatkap@gmail.com"
+    },
+    "kirlapal dabal": {
+      "panchayat": "Kirlapal-Dabal",
+      "email": "vpkirlapaldabal@gmail.com"
+    },
+    "kirlapal": {
+      "panchayat": "Kirlapal-Dabal",
+      "email": "vpkirlapaldabal@gmail.com"
+    },
+    "dabal": {
+      "panchayat": "Kirlapal-Dabal",
+      "email": "vpkirlapaldabal@gmail.com"
+    },
+    "latambarcem": {
+      "panchayat": "Latambarcem",
+      "email": "latambarcem@gmail.com"
+    },
+    "loliem polem": {
+      "panchayat": "Loliem-Polem",
+      "email": "vploliempolem@gmail.com"
+    },
+    "loliem": {
+      "panchayat": "Loliem-Polem",
+      "email": "vploliempolem@gmail.com"
+    },
+    "polem": {
+      "panchayat": "Loliem-Polem",
+      "email": "vploliempolem@gmail.com"
+    },
+    "loutolim": {
+      "panchayat": "Loutolim",
+      "email": "loutulimpanchayat9@gmail.com"
+    },
+    "macazana": {
+      "panchayat": "Macazana",
+      "email": "macasanapanchayat4@gmail.com"
+    },
+    "majorda utorda calata": {
+      "panchayat": "Majorda-Utorda-Calata",
+      "email": "vpmajordautordacalata1@gmail.com"
+    },
+    "majorda": {
+      "panchayat": "Majorda-Utorda-Calata",
+      "email": "vpmajordautordacalata1@gmail.com"
+    },
+    "utorda": {
+      "panchayat": "Majorda-Utorda-Calata",
+      "email": "vpmajordautordacalata1@gmail.com"
+    },
+    "calata": {
+      "panchayat": "Majorda-Utorda-Calata",
+      "email": "vpmajordautordacalata1@gmail.com"
+    },
+    "mandrem": {
+      "panchayat": "Mandrem",
+      "email": "mandremvp@gmail.com"
+    },
+    "marcaim": {
+      "panchayat": "Marcaim",
+      "email": "vpmarcaim@gmail.com"
+    },
+    "mauxi": {
+      "panchayat": "Mauxi",
+      "email": "vpmauxisattarigoa@gmail.com"
+    },
+    "mayem vaiginim": {
+      "panchayat": "Mayem-Vaiginim",
+      "email": "villagepanchayatmaem@gmail.com"
+    },
+    "mayem": {
+      "panchayat": "Mayem-Vaiginim",
+      "email": "villagepanchayatmaem@gmail.com"
+    },
+    "vaiginim": {
+      "panchayat": "Mayem-Vaiginim",
+      "email": "villagepanchayatmaem@gmail.com"
+    },
+    "mencure dhumashem": {
+      "panchayat": "Mencure-Dhumashem",
+      "email": "vpmenkuremdhumashe1973@gmail.com"
+    },
+    "mencure": {
+      "panchayat": "Mencure-Dhumashem",
+      "email": "vpmenkuremdhumashe1973@gmail.com"
+    },
+    "dhumashem": {
+      "panchayat": "Mencure-Dhumashem",
+      "email": "vpmenkuremdhumashe1973@gmail.com"
+    },
+    "merces": {
+      "panchayat": "Merces",
+      "email": "v.pan.merces@gmail.com"
+    },
+    "moira": {
+      "panchayat": "Moira",
+      "email": "villagepanchayatmoira@gmail.com"
+    },
+    "molcornem": {
+      "panchayat": "Molcornem",
+      "email": "sn211977@gmail.com"
+    },
+    "mollem": {
+      "panchayat": "Mollem",
+      "email": "viilagepanchayatmolem@gmail.com"
+    },
+    "morjim": {
+      "panchayat": "Morjim",
+      "email": "grampanchayatmorjim@gmail.com"
+    },
+    "morlem": {
+      "panchayat": "Morlem",
+      "email": "vpmorlem@gmail.com"
+    },
+    "morpirla": {
+      "panchayat": "Morpirla",
+      "email": "morpirla7vp@gmail.com"
+    },
+    "mulgao": {
+      "panchayat": "Mulgao",
+      "email": "vpmulgao@gmail.com"
+    },
+    "nachinola": {
+      "panchayat": "Nachinola",
+      "email": "secretaryvpn@gmail.com"
+    },
+    "nadora": {
+      "panchayat": "Nadora",
+      "email": "vpnadora@gmail.com"
+    },
+    "nagargao": {
+      "panchayat": "Nagargao",
+      "email": "vpnagargao@gmail.com"
+    },
+    "naqueri betul": {
+      "panchayat": "Naqueri-Betul",
+      "email": "naqueribetul@gmail.com"
+    },
+    "naqueri": {
+      "panchayat": "Naqueri-Betul",
+      "email": "naqueribetul@gmail.com"
+    },
+    "betul": {
+      "panchayat": "Naqueri-Betul",
+      "email": "naqueribetul@gmail.com"
+    },
+    "naroa": {
+      "panchayat": "Naroa",
+      "email": "naroavillagepanchayat@gmail.com"
+    },
+    "nerul": {
+      "panchayat": "Nerul",
+      "email": "vpnerul@gmail.com"
+    },
+    "netorlim": {
+      "panchayat": "Netorlim",
+      "email": "vpnetorlim24@gmail.com"
+    },
+    "neura": {
+      "panchayat": "Neura",
+      "email": "neuravillagepanchayat@gmail.com"
+    },
+    "nuvem": {
+      "panchayat": "Nuvem",
+      "email": "villagepanchayatnuvem2020@gmail.com"
+    },
+    "ona maulinguem kudchirem": {
+      "panchayat": "Ona Maulinguem Kudchirem",
+      "email": "vponamaulinguem@gmail.com"
+    },
+    "ona": {
+      "panchayat": "Ona Maulinguem Kudchirem",
+      "email": "vponamaulinguem@gmail.com"
+    },
+    "maulinguem": {
+      "panchayat": "Ona Maulinguem Kudchirem",
+      "email": "vponamaulinguem@gmail.com"
+    },
+    "kudchirem": {
+      "panchayat": "Ona Maulinguem Kudchirem",
+      "email": "vponamaulinguem@gmail.com"
+    },
+    "orlim": {
+      "panchayat": "Orlim",
+      "email": "vporlim@gmail.com"
+    },
+    "oxel": {
+      "panchayat": "Oxel",
+      "email": "vpofficeoxel@gmail.com"
+    },
+    "ozarim": {
+      "panchayat": "Ozarim",
+      "email": "vpozarim110@gmail.com"
+    },
+    "pale cotombi": {
+      "panchayat": "Pale Cotombi",
+      "email": "vppalecotombi@gmail.com"
+    },
+    "pale": {
+      "panchayat": "Pale Cotombi",
+      "email": "vppalecotombi@gmail.com"
+    },
+    "paliem": {
+      "panchayat": "Paliem",
+      "email": "pritamsawant44@gmail.com"
+    },
+    "panchawadi": {
+      "panchayat": "Panchawadi",
+      "email": "mayurkudalkar14@gmail.com"
+    },
+    "parcem": {
+      "panchayat": "Parcem",
+      "email": "villagepanchayatparcem@gmail.com"
+    },
+    "paroda": {
+      "panchayat": "Paroda",
+      "email": "ameymiringker@gmail.com"
+    },
+    "parra": {
+      "panchayat": "Parra",
+      "email": "panchayatparra@gmail.com"
+    },
+    "penha de france": {
+      "panchayat": "Penha-de-France",
+      "email": "vppdf1@gmail.com"
+    },
+    "pilerne marra": {
+      "panchayat": "Pilerne-Marra",
+      "email": "vppilernemarra81@gmail.com"
+    },
+    "pilerne": {
+      "panchayat": "Pilerne-Marra",
+      "email": "vppilernemarra81@gmail.com"
+    },
+    "marra": {
+      "panchayat": "Pilerne-Marra",
+      "email": "vppilernemarra81@gmail.com"
+    },
+    "piligao": {
+      "panchayat": "Piligao",
+      "email": "piligaovillagepanchayat@gmail.com"
+    },
+    "pirna": {
+      "panchayat": "Pirna",
+      "email": "vppirnagoa@gmail.com"
+    },
+    "pissurlem": {
+      "panchayat": "Pissurlem",
+      "email": "vppissurlem@gmail.com"
+    },
+    "poinguinim": {
+      "panchayat": "Poinguinim",
+      "email": "vppoingunim@gmail.com"
+    },
+    "pomburpa olaulim": {
+      "panchayat": "Pomburpa-Olaulim",
+      "email": "karishmamorajkar54@gmail.com"
+    },
+    "pomburpa": {
+      "panchayat": "Pomburpa-Olaulim",
+      "email": "karishmamorajkar54@gmail.com"
+    },
+    "olaulim": {
+      "panchayat": "Pomburpa-Olaulim",
+      "email": "karishmamorajkar54@gmail.com"
+    },
+    "poriem": {
+      "panchayat": "Poriem",
+      "email": "vpporiem@gmail.com"
+    },
+    "quelossim": {
+      "panchayat": "Quelossim",
+      "email": "vpquelossim@gmail.com"
+    },
+    "querim tiracol": {
+      "panchayat": "Querim Tiracol",
+      "email": "vpquerimpernem@gmail.com"
+    },
+    "querim": {
+      "panchayat": "Querim Tiracol",
+      "email": "vpquerimpernem@gmail.com"
+    },
+    "tiracol": {
+      "panchayat": "Querim Tiracol",
+      "email": "vpquerimpernem@gmail.com"
+    },
+    "queula": {
+      "panchayat": "Queula",
+      "email": "sarvpqueula@gmail.com"
+    },
+    "rachol": {
+      "panchayat": "Rachol",
+      "email": "vprachol@gmail.com"
+    },
+    "raia": {
+      "panchayat": "Raia",
+      "email": "villagepanchayatraia@gmail.com"
+    },
+    "reis magos": {
+      "panchayat": "Reis-Magos",
+      "email": "reismagos11@gmail.com"
+    },
+    "revora": {
+      "panchayat": "Revora",
+      "email": "vprevora@gmail.com"
+    },
+    "rivona": {
+      "panchayat": "Rivona",
+      "email": "vprivona@gmail.com"
+    },
+    "rumdamol davorlim": {
+      "panchayat": "Rumdamol-Davorlim",
+      "email": "vprumdamoldavorlim97@gmail.com"
+    },
+    "rumdamol": {
+      "panchayat": "Rumdamol-Davorlim",
+      "email": "vprumdamoldavorlim97@gmail.com"
+    },
+    "salem": {
+      "panchayat": "Salem",
+      "email": "villagepanchayatsaelm@gmail.com"
+    },
+    "saligao": {
+      "panchayat": "Saligao",
+      "email": "vpsaligao24@gmail.com"
+    },
+    "salvador do mundo": {
+      "panchayat": "Salvador do Mundo",
+      "email": "salvadordomundo982@gmail.com"
+    },
+    "sancoale": {
+      "panchayat": "Sancoale",
+      "email": "vpsancoale@gmail.com"
+    },
+    "sancordem": {
+      "panchayat": "Sancordem",
+      "email": "sandeshnaik523@gmail.com"
+    },
+    "sangolda": {
+      "panchayat": "Sangolda",
+      "email": "v.p.sangolda@gmail.com"
+    },
+    "sanvardem": {
+      "panchayat": "Sanvardem",
+      "email": "vpsanvordem@gmail.com"
+    },
+    "sanvordem": {
+      "panchayat": "Sanvordem",
+      "email": "villagepanchayatsanvordem@gmail.com"
+    },
+    "sao jose de areal": {
+      "panchayat": "Sao Jose de Areal",
+      "email": "vpsjda@gmail.com"
+    },
+    "sao matias": {
+      "panchayat": "Sao Matias",
+      "email": "vpsaomatias@gmail.com"
+    },
+    "sarzora": {
+      "panchayat": "Sarzora",
+      "email": "sarzorapanchayat@gmail.com"
+    },
+    "se old goa": {
+      "panchayat": "Se Old Goa",
+      "email": "vpseoldgoa@gmail.com"
+    },
+    "seraulim": {
+      "panchayat": "Seraulim",
+      "email": "seraulimvillagepanchayat@gmail.com"
+    },
+    "shiroda": {
+      "panchayat": "Shiroda",
+      "email": "vpshiroda@gmail.com"
+    },
+    "shristhal": {
+      "panchayat": "Shristhal",
+      "email": "shrivillagepanchayayt@gmail.com"
+    },
+    "siolim marna": {
+      "panchayat": "Siolim-Marna",
+      "email": "vpsiolim.marna@gmail.com"
+    },
+    "siolim": {
+      "panchayat": "Siolim-Marna",
+      "email": "vpsiolim.marna@gmail.com"
+    },
+    "marna": {
+      "panchayat": "Siolim-Marna",
+      "email": "vpsiolim.marna@gmail.com"
+    },
+    "siolim sodiem": {
+      "panchayat": "Siolim-Sodiem",
+      "email": "vpsiolimsodiem@gmail.com"
+    },
+    "sodiem": {
+      "panchayat": "Siolim-Sodiem",
+      "email": "vpsiolimsodiem@gmail.com"
+    },
+    "siridao palem": {
+      "panchayat": "Siridao-Palem",
+      "email": "siridao158@gmail.com"
+    },
+    "siridao": {
+      "panchayat": "Siridao-Palem",
+      "email": "siridao158@gmail.com"
+    },
+    "palem": {
+      "panchayat": "Siridao-Palem",
+      "email": "siridao158@gmail.com"
+    },
+    "sirigao": {
+      "panchayat": "Sirigao",
+      "email": "sirigaovp@gmail.com"
+    },
+    "sirsaim": {
+      "panchayat": "Sirsaim",
+      "email": "vpsirsaim@gmail.com"
+    },
+    "socorro": {
+      "panchayat": "Socorro",
+      "email": "villagepanchayatsocorro@gmail.com"
+    },
+    "st andre": {
+      "panchayat": "St. Andre (Goa Velha)",
+      "email": "mailoswynmas@gmail.com"
+    },
+    "goa velha": {
+      "panchayat": "St. Andre (Goa Velha)",
+      "email": "mailoswynmas@gmail.com"
+    },
+    "st cruz": {
+      "panchayat": "St. Cruz",
+      "email": "vpsantacruz212@gmail.com"
+    },
+    "st estevam": {
+      "panchayat": "St. Estevam",
+      "email": "vpstestevam@gmail.com"
+    },
+    "st lawrence": {
+      "panchayat": "St. Lawrence (Agassaim)",
+      "email": "vpstlawrenceaga@gmail.com"
+    },
+    "agassaim": {
+      "panchayat": "St. Lawrence (Agassaim)",
+      "email": "vpstlawrenceaga@gmail.com"
+    },
+    "surla": {
+      "panchayat": "Surla",
+      "email": "vpsurla.in@gmail.com"
+    },
+    "taleigao": {
+      "panchayat": "Taleigao",
+      "email": "sec.taleigao@gmail.com"
+    },
+    "tamboxe mopa ugvem": {
+      "panchayat": "Tamboxe Mopa Ugvem",
+      "email": "vptamboxem@gmail.com"
+    },
+    "tamboxe": {
+      "panchayat": "Tamboxe Mopa Ugvem",
+      "email": "vptamboxem@gmail.com"
+    },
+    "mopa": {
+      "panchayat": "Tamboxe Mopa Ugvem",
+      "email": "vptamboxem@gmail.com"
+    },
+    "ugvem": {
+      "panchayat": "Tamboxe Mopa Ugvem",
+      "email": "vptamboxem@gmail.com"
+    },
+    "telaulim": {
+      "panchayat": "Telaulim",
+      "email": "vptelaulim@gmail.com"
+    },
+    "tivim": {
+      "panchayat": "Tivim",
+      "email": "vptivim@gmail.com"
+    },
+    "tivre orgao": {
+      "panchayat": "Tivre-Orgao",
+      "email": "tivremorgao@gmail.com"
+    },
+    "tivre": {
+      "panchayat": "Tivre-Orgao",
+      "email": "tivremorgao@gmail.com"
+    },
+    "orgao": {
+      "panchayat": "Tivre-Orgao",
+      "email": "tivremorgao@gmail.com"
+    },
+    "torxem": {
+      "panchayat": "Torxem",
+      "email": "vptorxempernem@gmail.com"
+    },
+    "tuem": {
+      "panchayat": "Tuem",
+      "email": "vptuempernem@gmail.com"
+    },
+    "ucassaim paliem punola": {
+      "panchayat": "Ucassaim-Paliem-Punola",
+      "email": "vpanchayatucassaiem@gmail.com"
+    },
+    "ucassaim": {
+      "panchayat": "Ucassaim-Paliem-Punola",
+      "email": "vpanchayatucassaiem@gmail.com"
+    },
+    "punola": {
+      "panchayat": "Ucassaim-Paliem-Punola",
+      "email": "vpanchayatucassaiem@gmail.com"
+    },
+    "uguem": {
+      "panchayat": "Uguem",
+      "email": "uguemsanguem24@gmail.com"
+    },
+    "usgao ganjem": {
+      "panchayat": "Usgao-Ganjem",
+      "email": "villagepanchayatusgaoganjem@gmail.com"
+    },
+    "usgao": {
+      "panchayat": "Usgao-Ganjem",
+      "email": "villagepanchayatusgaoganjem@gmail.com"
+    },
+    "ganjem": {
+      "panchayat": "Usgao-Ganjem",
+      "email": "villagepanchayatusgaoganjem@gmail.com"
+    },
+    "varca": {
+      "panchayat": "Varca",
+      "email": "villagepanchayatvarca@gmail.com"
+    },
+    "velguem": {
+      "panchayat": "Velguem",
+      "email": "vpvelguem@gmail.com"
+    },
+    "velim": {
+      "panchayat": "Velim",
+      "email": "panchayatvelim@gmail.com"
+    },
+    "veling priol cuncoliem": {
+      "panchayat": "Veling-Priol-Cuncoliem",
+      "email": "villagepanchayatvpk@gmail.com"
+    },
+    "veling": {
+      "panchayat": "Veling-Priol-Cuncoliem",
+      "email": "villagepanchayatvpk@gmail.com"
+    },
+    "priol": {
+      "panchayat": "Veling-Priol-Cuncoliem",
+      "email": "villagepanchayatvpk@gmail.com"
+    },
+    "cuncoliem": {
+      "panchayat": "Veling-Priol-Cuncoliem",
+      "email": "villagepanchayatvpk@gmail.com"
+    },
+    "velsao pale issorcim": {
+      "panchayat": "Velsao-Pale-Issorcim",
+      "email": "panchayatvelsao@gmail.com"
+    },
+    "velsao": {
+      "panchayat": "Velsao-Pale-Issorcim",
+      "email": "panchayatvelsao@gmail.com"
+    },
+    "issorcim": {
+      "panchayat": "Velsao-Pale-Issorcim",
+      "email": "panchayatvelsao@gmail.com"
+    },
+    "verem vaghurme": {
+      "panchayat": "Verem-Vaghurme",
+      "email": "prasadnaik6531@gmail.com"
+    },
+    "verem": {
+      "panchayat": "Verem-Vaghurme",
+      "email": "prasadnaik6531@gmail.com"
+    },
+    "vaghurme": {
+      "panchayat": "Verem-Vaghurme",
+      "email": "prasadnaik6531@gmail.com"
+    },
+    "verla canca": {
+      "panchayat": "Verla Canca",
+      "email": "vpverlacanca@gmail.com"
+    },
+    "verla": {
+      "panchayat": "Verla Canca",
+      "email": "vpverlacanca@gmail.com"
+    },
+    "canca": {
+      "panchayat": "Verla Canca",
+      "email": "vpverlacanca@gmail.com"
+    },
+    "verna": {
+      "panchayat": "Verna",
+      "email": "vpquelossim@gmail.com"
+    },
+    "virnoda": {
+      "panchayat": "Virnoda",
+      "email": "villagepanchayatvirnoda@gmail.com"
+    },
+    "volvoi": {
+      "panchayat": "Volvoi",
+      "email": "prasadnaik6531@gmail.com"
+    },
+    "wadi talaulim": {
+      "panchayat": "Wadi-Talaulim",
+      "email": "vpwaditalauli@gmail.com"
+    },
+    "wadi": {
+      "panchayat": "Wadi-Talaulim",
+      "email": "vpwaditalauli@gmail.com"
+    },
+    "warkhand nagzar": {
+      "panchayat": "Warkhand Nagzar",
+      "email": "v.pwarkhandnagzar@gmail.com"
+    },
+    "warkhand": {
+      "panchayat": "Warkhand Nagzar",
+      "email": "v.pwarkhandnagzar@gmail.com"
+    },
+    "nagzar": {
+      "panchayat": "Warkhand Nagzar",
+      "email": "v.pwarkhandnagzar@gmail.com"
+    },
+    "xeldem": {
+      "panchayat": "Xeldem",
+      "email": "vpxeldem@gmail.com"
+    },
+    "adwalpale": {
+      "panchayat": "Advalpal",
+      "email": "vpadvalpal@gmail.com"
+    },
+    "agarvado": {
+      "panchayat": "Agarwada-Chopdem",
+      "email": "vpagarwadachopdem@gmail.com"
+    },
+    "amberem": {
+      "panchayat": "Khajne Amere Poroscadem",
+      "email": "villagepanchayatkap@gmail.com"
+    },
+    "amone": {
+      "panchayat": "Amona",
+      "email": "vpamona@gmail.com"
+    },
+    "bali": {
+      "panchayat": "Balli-Adnem",
+      "email": "vpballiadnem@gmail.com"
+    },
+    "bati": {
+      "panchayat": "Bhati",
+      "email": "vpbhatisang@gmail.com"
+    },
+    "birondem": {
+      "panchayat": "Bhirondem",
+      "email": "vpbhironda@gmail.com"
+    },
+    "boma": {
+      "panchayat": "Bhoma-Adcolna",
+      "email": "vpbhomaadcolna@gmail.com"
+    },
+    "calapor": {
+      "panchayat": "St. Cruz",
+      "email": "vpsantacruz212@gmail.com"
+    },
+    "calem": {
+      "panchayat": "Kalay",
+      "email": "vpk.601204@gmail.com"
+    },
+    "candepar": {
+      "panchayat": "Curti-Khandepar",
+      "email": "vpcurtikhandepar@gmail.com"
+    },
+    "cansarvornem": {
+      "panchayat": "Casarvarnem",
+      "email": "vpcasarvarnem14@gmail.com"
+    },
+    "carapur": {
+      "panchayat": "Karapur Sarvan",
+      "email": "vpkarapur789@gmail.com"
+    },
+    "cavorem": {
+      "panchayat": "Caurem-Pirla",
+      "email": "villagepanchayatcaurempirla@gmail.com"
+    },
+    "chorao": {
+      "panchayat": "Chodan-Madel",
+      "email": "chodanvpmadel02@gmail.com"
+    },
+    "colem": {
+      "panchayat": "Collem-Sigao",
+      "email": "vpcollemsigao@gmail.com"
+    },
+    "cumbarjua": {
+      "panchayat": "Cumbharjua",
+      "email": "vpcumbarjua1@gmail.com"
+    },
+    "curchirem": {
+      "panchayat": "Ona Maulinguem Kudchirem",
+      "email": "vponamaulinguem@gmail.com"
+    },
+    "darbandora": {
+      "panchayat": "Dharbandora",
+      "email": "vpdharbandora@gmail.com"
+    },
+    "dargalim": {
+      "panchayat": "Dhargalim",
+      "email": "francisdolphin@gmail.com"
+    },
+    "dongurli": {
+      "panchayat": "Dongurali-Thane",
+      "email": "vpdongurlithane@gmail.com"
+    },
+    "dumacem": {
+      "panchayat": "Mencure-Dhumashem",
+      "email": "vpmenkuremdhumashe1973@gmail.com"
+    },
+    "ella": {
+      "panchayat": "Se Old Goa",
+      "email": "vpseoldgoa@gmail.com"
+    },
+    "gangem": {
+      "panchayat": "Usgao-Ganjem",
+      "email": "villagepanchayatusgaoganjem@gmail.com"
+    },
+    "gaodongrem": {
+      "panchayat": "Gaondongrem",
+      "email": "sarpanchvpgaondongrem@gmail.com"
+    },
+    "goltim": {
+      "panchayat": "Golti-Navelim",
+      "email": "vpgoltimnavelim@gmail.com"
+    },
+    "gululem": {
+      "panchayat": "Guleli",
+      "email": "vpguleli@gmail.com"
+    },
+    "jua": {
+      "panchayat": "St. Estevam",
+      "email": "vpstestevam@gmail.com"
+    },
+    "loutulim": {
+      "panchayat": "Loutolim",
+      "email": "loutulimpanchayat9@gmail.com"
+    },
+    "macasana": {
+      "panchayat": "Macazana",
+      "email": "macasanapanchayat4@gmail.com"
+    },
+    "maem": {
+      "panchayat": "Mayem-Vaiginim",
+      "email": "villagepanchayatmaem@gmail.com"
+    },
+    "malar": {
+      "panchayat": "Sao Matias",
+      "email": "vpsaomatias@gmail.com"
+    },
+    "maulinguem north": {
+      "panchayat": "Ona Maulinguem Kudchirem",
+      "email": "vponamaulinguem@gmail.com"
+    },
+    "mauzi": {
+      "panchayat": "Mauxi",
+      "email": "vpmauxisattarigoa@gmail.com"
+    },
+    "mencurem": {
+      "panchayat": "Mencure-Dhumashem",
+      "email": "vpmenkuremdhumashe1973@gmail.com"
+    },
+    "molcarnem": {
+      "panchayat": "Molcornem",
+      "email": "sn211977@gmail.com"
+    },
+    "molem": {
+      "panchayat": "Mollem",
+      "email": "viilagepanchayatmolem@gmail.com"
+    },
+    "morgim": {
+      "panchayat": "Morjim",
+      "email": "grampanchayatmorjim@gmail.com"
+    },
+    "morpila": {
+      "panchayat": "Morpirla",
+      "email": "morpirla7vp@gmail.com"
+    },
+    "naquerim": {
+      "panchayat": "Naqueri-Betul",
+      "email": "naqueribetul@gmail.com"
+    },
+    "netorli": {
+      "panchayat": "Netorlim",
+      "email": "vpnetorlim24@gmail.com"
+    },
+    "neura o grande": {
+      "panchayat": "Neura",
+      "email": "neuravillagepanchayat@gmail.com"
+    },
+    "neura o pequeno": {
+      "panchayat": "Neura",
+      "email": "neuravillagepanchayat@gmail.com"
+    },
+    "nirancal": {
+      "panchayat": "Betora-Nirankal",
+      "email": "shetkarvinod82@gmail.com"
+    },
+    "onda": {
+      "panchayat": "Honda",
+      "email": "vphonda@gmail.com"
+    },
+    "ozorim": {
+      "panchayat": "Ozarim",
+      "email": "vpozarim110@gmail.com"
+    },
+    "penha de franca": {
+      "panchayat": "Penha-de-France",
+      "email": "vppdf1@gmail.com"
+    },
+    "ponchavadi": {
+      "panchayat": "Panchawadi",
+      "email": "mayurkudalkar14@gmail.com"
+    },
+    "ponolem": {
+      "panchayat": "Ucassaim-Paliem-Punola",
+      "email": "vpanchayatucassaiem@gmail.com"
+    },
+    "santa cruz": {
+      "panchayat": "St. Cruz",
+      "email": "vpsantacruz212@gmail.com"
+    },
+    "sarvona": {
+      "panchayat": "Karapur Sarvan",
+      "email": "vpkarapur789@gmail.com"
+    },
+    "savoi verem": {
+      "panchayat": "Verem-Vaghurme",
+      "email": "prasadnaik6531@gmail.com"
+    },
+    "serula": {
+      "panchayat": "Socorro",
+      "email": "villagepanchayatsocorro@gmail.com"
+    },
+    "sircaim": {
+      "panchayat": "Sirsaim",
+      "email": "vpsirsaim@gmail.com"
+    },
+    "siroda": {
+      "panchayat": "Shiroda",
+      "email": "vpshiroda@gmail.com"
+    },
+    "socorro (serula)": {
+      "panchayat": "Socorro",
+      "email": "villagepanchayatsocorro@gmail.com"
+    },
+    "tamboxem": {
+      "panchayat": "Tamboxe Mopa Ugvem",
+      "email": "vptamboxem@gmail.com"
+    },
+    "tivrem": {
+      "panchayat": "Tivre-Orgao",
+      "email": "tivremorgao@gmail.com"
+    },
+    "vadi": {
+      "panchayat": "Wadi-Talaulim",
+      "email": "vpwaditalauli@gmail.com"
+    },
+    "vagurbem": {
+      "panchayat": "Verem-Vaghurme",
+      "email": "prasadnaik6531@gmail.com"
+    },
+    "vainguinim": {
+      "panchayat": "Mayem-Vaiginim",
+      "email": "villagepanchayatmaem@gmail.com"
+    },
+    "varconda": {
+      "panchayat": "Warkhand Nagzar",
+      "email": "v.pwarkhandnagzar@gmail.com"
+    },
+    "velinga": {
+      "panchayat": "Veling-Priol-Cuncoliem",
+      "email": "villagepanchayatvpk@gmail.com"
+    },
+    "virnora": {
+      "panchayat": "Virnoda",
+      "email": "villagepanchayatvirnoda@gmail.com"
+    }
+  },
+  "byVillageTaluka": {
+    "camurlim|bardez": {
+      "panchayat": "Camurlim (Bardez)",
+      "email": "vpcamurlimbardez@gmail.com"
+    },
+    "camurlim|salcete": {
+      "panchayat": "Camurlim (Salcete)",
+      "email": "vpcamorlim@gmail.com"
+    },
+    "navelim|bicholim": {
+      "panchayat": "Navelim (Bicholim)",
+      "email": "panchayatnavelim@gmail.com"
+    },
+    "navelim|salcete": {
+      "panchayat": "Navelim (Salcete)",
+      "email": "vpnavelim@gmail.com"
+    },
+    "querim|ponda": {
+      "panchayat": "Querim (Ponda)",
+      "email": "divyasurlekar@gmail.com"
+    },
+    "querim|satari": {
+      "panchayat": "Querim (Sattari)",
+      "email": "vpquerim@gmail.com"
+    },
+    "querim|pernem": {
+      "panchayat": "Querim Tiracol",
+      "email": "vpquerimpernem@gmail.com"
+    },
+    "nagoa|bardez": {
+      "panchayat": "Arpora-Nagoa",
+      "email": "vparporanagoa@gmail.com"
+    },
+    "nagoa|salcete": {
+      "panchayat": "Nagoa",
+      "email": "vpnagoasalcete96@gmail.com"
+    },
+    "paliem|pernem": {
+      "panchayat": "Paliem",
+      "email": "pritamsawant44@gmail.com"
+    },
+    "paliem|bardez": {
+      "panchayat": "Ucassaim-Paliem-Punola",
+      "email": "vpanchayatucassaiem@gmail.com"
+    },
+    "pale|bicholim": {
+      "panchayat": "Pale Cotombi",
+      "email": "vppalecotombi@gmail.com"
+    },
+    "pale|mormugao": {
+      "panchayat": "Velsao-Pale-Issorcim",
+      "email": "panchayatvelsao@gmail.com"
+    },
+    "ugvem|pernem": {
+      "panchayat": "Tamboxe Mopa Ugvem",
+      "email": "vptamboxem@gmail.com"
+    },
+    "uguem|pernem": {
+      "panchayat": "Tamboxe Mopa Ugvem",
+      "email": "vptamboxem@gmail.com"
+    },
+    "uguem|sanguem": {
+      "panchayat": "Uguem",
+      "email": "uguemsanguem24@gmail.com"
+    },
+    "navelim|tiswadi": {
+      "panchayat": "Golti-Navelim",
+      "email": "vpgoltimnavelim@gmail.com"
+    },
+    "talaulim|tiswadi": {
+      "panchayat": "Curca-Bambolim-Talaulim",
+      "email": "curca2011@gmail.com"
+    },
+    "talaulim|ponda": {
+      "panchayat": "Wadi-Talaulim",
+      "email": "vpwaditalauli@gmail.com"
+    },
+    "cotombi|bicholim": {
+      "panchayat": "Pale Cotombi",
+      "email": "vppalecotombi@gmail.com"
+    },
+    "cotombi|quepem": {
+      "panchayat": "Avedem-Cotombi-Chaifi",
+      "email": "vp.avedemcotombichaifi@gmail.com"
+    }
+  }
+}

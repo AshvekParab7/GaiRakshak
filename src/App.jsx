@@ -1,16 +1,18 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Header from './components/Header.jsx'
 import MapView from './components/MapView.jsx'
 import DetailSheet from './components/DetailSheet.jsx'
 import Leaderboard from './components/Leaderboard.jsx'
 import Report from './pages/Report.jsx'
 import { groupReportsByRadius, isLive, supabase } from './lib.js'
+import { findVillageForCoords } from './utils/villageLookup.js'
 
 const getPath = () => window.location.pathname.replace(/\/+$/, '') || '/'
 
 export default function App() {
   const [route, setRoute] = useState(getPath)
   const [reports, setReports] = useState([])
+  const [villageGeoJson, setVillageGeoJson] = useState(null)
   const [mode, setMode] = useState('live')
   const [heatmap, setHeatmap] = useState(false)
   const [selected, setSelected] = useState(null)
@@ -29,6 +31,17 @@ export default function App() {
     const onPop = () => setRoute(getPath())
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/data/goa-villages.geojson', { signal: controller.signal })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => { if (data) setVillageGeoJson(data) })
+      .catch(err => {
+        if (err?.name !== 'AbortError') console.error('Failed to load village boundaries', err)
+      })
+    return () => controller.abort()
   }, [])
 
   const load = useCallback(async () => {
@@ -51,13 +64,39 @@ export default function App() {
     return () => { clearInterval(timer); if (channel) supabase.removeChannel(channel) }
   }, [load])
 
+  const resolvedReports = useMemo(() => {
+    if (!villageGeoJson) return reports
+    return reports.map(r => {
+      const v = findVillageForCoords(r.lat, r.lng, villageGeoJson)
+      return {
+        ...r,
+        villageName: v.name,
+        subDist: v.subDist,
+        district: v.district,
+        area: v.name !== 'Goa' ? v.name : r.area,
+      }
+    })
+  }, [reports, villageGeoJson])
+
   if (route === '/report') {
     const token = new URLSearchParams(window.location.search).get('token') || ''
-    return <Report token={token} onDone={() => { load(); navigate('/') }} onBack={() => navigate('/')} />
+    return (
+      <Report
+        token={token}
+        onDone={res => {
+          load()
+          setMode('live')
+          if (res?.id) setSelected(res.id)
+          if (res?.lat && res?.lng) setFocus({ lat: res.lat, lng: res.lng, name: res.area, ts: Date.now() })
+          navigate('/')
+        }}
+        onBack={() => navigate('/')}
+      />
+    )
   }
 
-  const live = reports.filter(r => isLive(r, now))
-  const week = reports.filter(r => Date.parse(r.created_at) > now - 7 * 86400000)
+  const live = resolvedReports.filter(r => isLive(r, now))
+  const week = resolvedReports.filter(r => Date.parse(r.created_at) > now - 7 * 86400000)
   const visibleReports = mode === 'live' ? live : week
   const liveGroups = groupReportsByRadius(live, 250)
   const visibleGroups = mode === 'live' ? liveGroups : groupReportsByRadius(week, 250)
@@ -65,7 +104,15 @@ export default function App() {
 
   return (
     <main className="relative h-full overflow-hidden">
-      <MapView mode={mode} reports={visibleReports} heatmap={heatmap} onSelect={setSelected} focus={focus} resetKey={resetKey} />
+      <MapView
+        mode={mode}
+        reports={visibleReports}
+        heatmap={heatmap}
+        villageGeoJson={villageGeoJson}
+        onSelect={setSelected}
+        focus={focus}
+        resetKey={resetKey}
+      />
       <Header
         count={liveGroups.length}
         mode={mode}
@@ -76,7 +123,13 @@ export default function App() {
         onToggleHeatmap={() => setHeatmap(h => !h)}
         onReport={() => navigate('/report')}
       />
-      {board && <Leaderboard reports={week} onClose={() => setBoard(false)} onPick={r => { setFocus({ ...r }); setMode('hot'); setSelected(null); setBoard(false) }} />}
+      {board && (
+        <Leaderboard
+          reports={week}
+          onClose={() => setBoard(false)}
+          onPick={v => { setFocus({ ...v, ts: Date.now() }); setMode('hot'); setSelected(null); setBoard(false) }}
+        />
+      )}
       {current && <DetailSheet key={current.id} group={current} now={now} onClose={() => setSelected(null)} reload={load} />}
       {!current && (error || (mode === 'live' && !live.length)) && (
         <p role="status" className="glass absolute bottom-10 left-1/2 z-[1000] w-[90%] max-w-sm -translate-x-1/2 rounded-2xl p-4 text-center">

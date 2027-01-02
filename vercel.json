@@ -1,2 +1,2 @@
-{"functions":{"api/*.js":{"maxDuration":60,"includeFiles":"data/**"}},
+{"functions":{"api/*.js":{"maxDuration":60,"includeFiles":"{data/**,public/data/**}"}},
 "rewrites":[{"source":"/((?!api/).*)","destination":"/index.html"}]}

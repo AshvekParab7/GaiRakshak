@@ -5,8 +5,9 @@ html,body,#root{height:100%;margin:0;background:#08080a;color:#f4f4f5;font-famil
 .glass{background:rgba(18,18,22,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1)}
 .leaflet-container{background:#0b0d12;font-family:inherit}
 .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) grayscale(82%) brightness(88%) contrast(96%)}
-.pin{--c:#ff6b00;position:relative;display:grid;place-items:center;border-radius:50%;background:var(--c);color:#08080a;font-weight:800;font-size:14px;box-shadow:0 0 18px 4px var(--c)}
-.pin.hot{--c:#ff2e2e}
-.pin::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);animation:pulse 1.8s ease-out infinite}
-@keyframes pulse{to{transform:scale(2.4);opacity:0}}
-@media (prefers-reduced-motion:reduce){.pin::after{animation:none}}
+.leaflet-tooltip.village-tooltip{background:rgba(18,18,22,.86);backdrop-filter:blur(12px);border:1px solid rgba(251,146,60,.35);border-radius:9999px;color:#f4f4f5;font-family:inherit;font-size:12px;font-weight:600;padding:4px 10px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.leaflet-tooltip.village-tooltip::before{display:none}
+.pin{display:grid;place-items:center;border-radius:50%;background:#f97316;border:1.5px solid #fed7aa;box-shadow:0 0 4px rgba(249,115,22,.75);transition:opacity .2s ease,transform .15s ease}
+.pin.cluster{color:#08080a;font-weight:800;font-size:10px;line-height:1;box-shadow:0 0 6px rgba(249,115,22,.7)}
+.pin.cluster.hot{background:#ef4444;border-color:#fecaca;box-shadow:0 0 6px rgba(239,68,68,.75)}
+.heatmap-active .pin,.heatmap-active .leaflet-overlay-pane{opacity:.18;transition:opacity .2s ease}

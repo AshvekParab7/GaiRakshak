@@ -10,7 +10,16 @@ export default function Header({ count, mode, setMode, openBoard, onReset, heatm
         </div>
         <span className="rounded-full border border-cow/50 px-3 py-1 text-sm font-bold text-cow">{count} live</span>
         <button onClick={openBoard} className="flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-sm transition hover:bg-white/10"><Trophy size={16} />Hotspot Leaderboard</button>
-        <a href={`https://wa.me/${import.meta.env.VITE_BOT_PHONE || ''}?text=cow`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-sm transition hover:bg-white/10"><MessageCircle size={16} />WhatsApp</a>
+        <a
+          href="https://whatsapp.com/channel/0029Vb9XRuKAjPXUOduvHh2h"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Join Goa Alerts Channel"
+          className="flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-sm transition hover:bg-white/10"
+        >
+          <MessageCircle size={16} />
+          <span>Join Goa Alerts Channel</span>
+        </a>
         <button onClick={onReport} className="flex items-center gap-1.5 rounded-xl bg-cow px-3.5 py-2 text-sm font-bold text-ink transition hover:brightness-110"><Camera size={16} />Report</button>
       </div>
       <div className="flex w-full flex-wrap items-center justify-between gap-2">

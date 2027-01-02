@@ -12,22 +12,26 @@ export default function DetailSheet({ group, now, onClose, reload }) {
   const activePhoto = items[safeIndex]
   const liveItems = items.filter(r => isLive(r, now))
 
-  async function vote(action) {
+  async function confirmStillThere() {
     if (!liveItems.length) return
     setBusy(true); setNote('')
     try {
       const results = await Promise.all(liveItems.map(async r => {
-        const res = await fetch('/api/vote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: r.id, action }) })
+        const res = await fetch('/api/vote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: r.id, action: 'still_there' }),
+        })
         return { ok: res.ok, body: await res.json().catch(() => ({})) }
       }))
       const succeeded = results.some(r => r.ok)
       setNote(
         succeeded
-          ? (action === 'still_there' ? 'Confirmed. The pin stays for 3 more hours.' : 'Marked as clear. Two votes remove the pin.')
-          : (results[0]?.body?.error || 'Vote not saved.')
+          ? 'Confirmed. The pin stays live for 3 more hours.'
+          : (results[0]?.body?.error || 'Confirmation not saved.')
       )
       await reload()
-    } catch { setNote('Vote not saved. Check your connection and try again.') }
+    } catch { setNote('Confirmation not saved. Check your connection and try again.') }
     setBusy(false)
   }
 
@@ -58,16 +62,18 @@ export default function DetailSheet({ group, now, onClose, reload }) {
           </>
         )}
       </div>
-      <h2 className="mt-3 text-2xl font-extrabold">{group.area}</h2>
+      <h2 className="mt-3 text-2xl font-extrabold">
+        {group.area}
+        {group.subDist && <span className="font-semibold text-zinc-400"> • {group.subDist}</span>}
+      </h2>
       <p className={`font-bold ${group.riderCount >= 3 ? 'text-herd' : 'text-cow'}`}>
         {group.riderCount} {group.riderCount === 1 ? 'rider' : 'riders'} reported in this area
       </p>
       <p className="text-sm text-zinc-400">Latest report {ago(group.created_at, now)}</p>
       <a href={`https://www.google.com/maps/dir/?api=1&destination=${group.lat},${group.lng}`} target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-2 underline underline-offset-4"><Navigation size={16} />Directions in Google Maps</a>
       {liveItems.length > 0 ? (
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <button disabled={busy} onClick={() => vote('still_there')} className="rounded-xl bg-cow py-3 font-bold text-ink transition disabled:opacity-50">Still There</button>
-          <button disabled={busy} onClick={() => vote('road_clear')} className="rounded-xl border border-white/20 py-3 font-bold transition hover:bg-white/10 disabled:opacity-50">Road Clear</button>
+        <div className="mt-4">
+          <button disabled={busy} onClick={confirmStillThere} className="w-full rounded-xl bg-cow py-3 font-bold text-ink transition hover:brightness-110 disabled:opacity-50">Still There</button>
         </div>
       ) : <p className="mt-4 text-sm text-zinc-400">This report has {items[0].status === 'cleared' ? 'been cleared' : 'expired'}.</p>}
       {note && <p role="status" className="mt-3 text-sm">{note}</p>}

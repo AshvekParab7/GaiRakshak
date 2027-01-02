@@ -1,15 +1,44 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AlertTriangle, ArrowLeft, Camera, CheckCircle2, Loader2, MapPin, RefreshCw } from 'lucide-react'
-import { getDeviceId, isInGoa } from '../lib.js'
+import { AlertTriangle, ArrowLeft, Camera, CheckCircle2, Clock, Loader2, MapPin, RefreshCw } from 'lucide-react'
+import { isInGoa } from '../lib.js'
+import { getReporterId } from '../utils/reporterId.js'
 
 const MAX_ACCURACY_M = 150
 const MAX_WIDTH_PX = 1280
 const JPEG_QUALITY = 0.8
+const LAST_VERIFIED_KEY = 'gairakshak_last_verified_at'
+const COOLDOWN_MS = 5 * 60_000
+
+function readCooldownRemainingMs() {
+  try {
+    const raw = Number(localStorage.getItem(LAST_VERIFIED_KEY) || 0)
+    if (!Number.isFinite(raw) || raw <= 0) return 0
+    return Math.max(0, raw + COOLDOWN_MS - Date.now())
+  } catch {
+    return 0
+  }
+}
+
+function saveVerifiedTimestamp(ts = Date.now()) {
+  try {
+    localStorage.setItem(LAST_VERIFIED_KEY, String(ts))
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+function formatCountdown(ms) {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000))
+  const m = Math.floor(totalSec / 60)
+  const s = totalSec % 60
+  return `${m}m ${String(s).padStart(2, '0')}s`
+}
 
 export default function Report({ token, onDone, onBack }) {
   const videoRef = useRef(null)
   const streamRef = useRef(null)
 
+  const [cooldownMs, setCooldownMs] = useState(readCooldownRemainingMs)
   const [cameraState, setCameraState] = useState('starting') // starting | ready | captured | error
   const [cameraError, setCameraError] = useState('')
   const [capturedUrl, setCapturedUrl] = useState('')
@@ -85,6 +114,22 @@ export default function Report({ token, onDone, onBack }) {
   }, [])
 
   useEffect(() => {
+    if (cooldownMs <= 0) return
+    stopCamera()
+    const timer = setInterval(() => {
+      const rem = readCooldownRemainingMs()
+      setCooldownMs(rem)
+      if (rem <= 0) {
+        clearInterval(timer)
+        startCamera()
+        requestGps()
+      }
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [cooldownMs > 0, stopCamera, startCamera, requestGps])
+
+  useEffect(() => {
+    if (readCooldownRemainingMs() > 0) return () => stopCamera()
     let active = true
     ;(async () => {
       await startCamera()
@@ -100,7 +145,7 @@ export default function Report({ token, onDone, onBack }) {
   const gpsInGoa = gps.status === 'ready' && isInGoa(gps.lat, gps.lng)
   const gpsAccurate = gps.status === 'ready' && gps.accuracy > 0 && gps.accuracy <= MAX_ACCURACY_M
   const gpsLocked = gpsInGoa && gpsAccurate
-  const canSnap = cameraState === 'ready' && gpsLocked && !submitting && !result
+  const canSnap = cooldownMs <= 0 && cameraState === 'ready' && gpsLocked && !submitting && !result
 
   async function handleSnapAndReport() {
     const video = videoRef.current
@@ -124,26 +169,43 @@ export default function Report({ token, onDone, onBack }) {
     setCameraState('captured')
 
     try {
+      const reporterId = getReporterId()
       const res = await fetch('/api/report', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-reporter-id': reporterId,
+        },
         body: JSON.stringify({
           imageBase64,
           lat: gps.lat,
           lng: gps.lng,
           accuracy: gps.accuracy,
           token: token || undefined,
-          deviceId: getDeviceId(),
+          reporterId,
         }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok) {
-        setSubmitError(data.error || 'Report could not be verified. Please retake a clear photo.')
-      } else {
+
+      if (res.status === 429 && data.error === 'cooldown' && Number.isFinite(data.retryAfterSeconds)) {
+        const syncedVerifiedAt = Date.now() - Math.max(0, COOLDOWN_MS - data.retryAfterSeconds * 1000)
+        saveVerifiedTimestamp(syncedVerifiedAt)
+        setCooldownMs(data.retryAfterSeconds * 1000)
+        return
+      }
+
+      if (!res.ok || data.verified === false) {
+        // Do NOT start cooldown on rejected/unverified attempts.
+        setSubmitError(data.message || data.error || 'Could not verify photo — tap Retake Photo for a clearer shot.')
+        return
+      }
+
+      if (data.verified === true) {
+        saveVerifiedTimestamp(Date.now())
         setResult(data)
       }
     } catch {
-      setSubmitError('Network error while submitting report. Check your connection and try again.')
+      setSubmitError('Network error while submitting report. Check your connection and tap Retake Photo.')
     } finally {
       setSubmitting(false)
     }
@@ -170,6 +232,41 @@ export default function Report({ token, onDone, onBack }) {
       gpsLabel = `GPS locked • ±${acc}m`
       gpsTone = 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
       gpsDot = 'bg-emerald-400'
+    }
+  }
+
+  if (cooldownMs > 0 && !result) {
+    return (
+      <main className="relative flex h-full w-full items-center justify-center bg-ink p-6 text-zinc-100">
+        <div className="glass w-full max-w-sm rounded-3xl border border-cow/40 p-6 text-center">
+          <Clock size={38} className="mx-auto text-cow" />
+          <h1 className="mt-3 text-xl font-extrabold">Thanks for keeping Goa safe</h1>
+          <p className="mt-2 text-sm text-zinc-300">
+            Next report unlocks in <span className="font-bold text-cow">{formatCountdown(cooldownMs)}</span>
+          </p>
+          <p className="mt-1 text-xs text-zinc-400">
+            Verified reports carry a 5-minute cooldown to keep map alerts accurate.
+          </p>
+          <button
+            type="button"
+            onClick={() => { stopCamera(); onBack() }}
+            className="mt-5 w-full rounded-xl bg-cow py-3 text-sm font-bold text-ink transition hover:brightness-110"
+          >
+            View Live Goa Map
+          </button>
+        </div>
+      </main>
+    )
+  }
+
+  let alertSummary = ''
+  if (result) {
+    if (result.emailSent) {
+      alertSummary = `Pin is live in ${result.village} & Panchayat email alert sent!`
+    } else if (result.uniqueReporters === 1) {
+      alertSummary = `Pin is live in ${result.village}! (1/${result.minReporters} riders reported — 1 more rider triggers the Panchayat email alert)`
+    } else {
+      alertSummary = `Pin is live in ${result.village}! (${result.uniqueReporters} riders reported — Panchayat already alerted)`
     }
   }
 
@@ -258,7 +355,7 @@ export default function Report({ token, onDone, onBack }) {
           </div>
         )}
 
-        {/* Error card after capture */}
+        {/* Error card after capture (no cooldown timer on failed verification) */}
         {submitError && !submitting && (
           <div className="absolute inset-x-0 bottom-28 z-30 mx-auto w-[92%] max-w-md px-2">
             <div className="glass rounded-2xl border border-herd/50 bg-ink/90 p-4 text-center">
@@ -289,17 +386,18 @@ export default function Report({ token, onDone, onBack }) {
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/75 p-6 backdrop-blur-sm">
             <div className="glass w-full max-w-sm rounded-3xl border border-cow/40 p-6 text-center">
               <CheckCircle2 size={38} className="mx-auto text-emerald-400" />
-              <h2 className="mt-3 text-2xl font-extrabold">Pin is live!</h2>
-              <p className="mt-1 text-sm font-semibold text-cow">
-                {result.nearbyCount} {result.nearbyCount === 1 ? 'rider' : 'riders'} reported this spot
-              </p>
-              <p className="mt-1 text-xs text-zinc-400">Panchayat area: {result.area}</p>
+              <h2 className="mt-3 text-lg font-extrabold">{alertSummary}</h2>
+              {result.subDist && (
+                <p className="mt-1 text-xs text-zinc-400">
+                  {result.village} • {result.subDist}
+                </p>
+              )}
               <button
                 type="button"
-                onClick={onDone}
+                onClick={() => onDone(result)}
                 className="mt-5 w-full rounded-xl bg-cow py-3 text-sm font-bold text-ink transition hover:brightness-110"
               >
-                View Live Map
+                View Pin on Live Map
               </button>
             </div>
           </div>
