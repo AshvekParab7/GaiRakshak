@@ -109,11 +109,9 @@ export function verifyReportToken(token) {
 
 export async function notifyPanchayat({
   recipientEmail,
-  panchayatName,
   village,
   reports24h,
   uniqueReporters,
-  isEscalation,
 }) {
   const gmailUser = process.env.GMAIL_USER
   const gmailPass = process.env.GMAIL_APP_PASSWORD
@@ -135,38 +133,68 @@ export async function notifyPanchayat({
     })
     const latest = reports24h[0]
     const totalReports = reports24h.length
-    const place = village?.subDist ? `${village.name} (${village.subDist})` : (village?.name || latest?.area || 'Goa')
-    const label = isEscalation ? 'Escalation alert' : 'Stray cattle alert'
-    const baseSubject = `${label}: ${uniqueReporters} riders reported cattle in ${place}`
+    const villageName = village?.name || latest?.area || 'Goa'
+    const baseSubject = `Road Safety Notice: Stray Cattle Reported on Roads in ${villageName} (${uniqueReporters} Citizens)`
     const subject = isTestMode ? `[TEST - Target: ${actualTarget}] ${baseSubject}` : baseSubject
+    const liveMapUrl = 'https://gai-rakshak.vercel.app'
+    const disclaimer =
+      "Note: GaiRakshak is an independent, non-government civic safety tool. This address was sourced from the public Swayampurna Goa directory. If this is a personal email, an incorrect address, or your office prefers not to receive these alerts, please reply 'STOP' (or share the preferred official email) and we will update our list immediately."
 
-    const pinsHtml = reports24h
-      .slice(0, 5)
+    const recentReports = reports24h.slice(0, 5)
+    const reportLinesText = recentReports
       .map((r, idx) => {
         const when = new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
-        const mapLink = `https://www.google.com/maps?q=${r.lat},${r.lng}`
-        return `<li><a href="${mapLink}">Spot #${idx + 1} (${Number(r.lat).toFixed(5)}, ${Number(r.lng).toFixed(5)})</a> — ${when} IST</li>`
+        const mapLink = `https://maps.google.com/?q=${r.lat},${r.lng}`
+        return `${idx + 1}. ${when} IST — Map: ${mapLink} | Photo: ${r.photo_url}`
+      })
+      .join('\n')
+
+    const reportItemsHtml = recentReports
+      .map((r, idx) => {
+        const when = new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+        const mapLink = `https://maps.google.com/?q=${r.lat},${r.lng}`
+        return `<li style="margin-bottom:8px;">
+          <b>Report #${idx + 1}</b> — ${when} IST<br>
+          <a href="${mapLink}">Open Google Maps Pin</a> &nbsp;|&nbsp; <a href="${r.photo_url}">View Photo</a>
+        </li>`
       })
       .join('')
 
-    const photosHtml = [...new Set(reports24h.map(r => r.photo_url).filter(Boolean))]
-      .slice(0, 4)
-      .map((url, idx) => `<img src="${url}" alt="Reported cattle ${idx + 1}" style="max-width:100%;margin-top:8px;border-radius:8px">`)
-      .join('')
+    const text = [
+      'Respected Sarpanch / Panchayat Secretary,',
+      '',
+      'This is a polite road-safety update from GaiRakshak, an independent student-built citizen initiative for Goa.',
+      '',
+      `${uniqueReporters} separate commuters have reported stray cattle on roads in ${villageName} within the last 24 hours (${totalReports} total sightings).`,
+      '',
+      'Recent Reports:',
+      reportLinesText,
+      '',
+      `Live Map: ${liveMapUrl}`,
+      '',
+      'Kindly arrange assistance or road clearance whenever feasible to help prevent evening two-wheeler accidents. Thank you for your time.',
+      '',
+      disclaimer,
+    ].join('\n')
+
+    const html = `<div style="font-family:system-ui,-apple-system,sans-serif;color:#18181b;line-height:1.55;max-width:600px;">
+      <p>Respected Sarpanch / Panchayat Secretary,</p>
+      <p>This is a polite road-safety update from GaiRakshak, an independent student-built citizen initiative for Goa.</p>
+      <p><b>${uniqueReporters} separate commuters</b> have reported stray cattle on roads in <b>${villageName}</b> within the last 24 hours (${totalReports} total sightings).</p>
+      <p><b>Recent Reports:</b></p>
+      <ul>${reportItemsHtml}</ul>
+      <p>Live Map: <a href="${liveMapUrl}">${liveMapUrl}</a></p>
+      <p>Kindly arrange assistance or road clearance whenever feasible to help prevent evening two-wheeler accidents. Thank you for your time.</p>
+      <hr style="border:none;border-top:1px solid #e4e4e7;margin:20px 0;">
+      <p style="font-size:12px;color:#71717a;">${disclaimer}</p>
+    </div>`
 
     await mail.sendMail({
       from: `GaiRakshak Goa <${gmailUser}>`,
       to,
       subject,
-      html: `<h2>${label} — ${place}</h2>
-        <p><b>Panchayat:</b> ${panchayatName || place}<br>
-        <b>Village:</b> ${village?.name || place}<br>
-        <b>Unique riders (last 24h):</b> ${uniqueReporters}<br>
-        <b>Total reports (last 24h):</b> ${totalReports}</p>
-        <h3>Reported Locations</h3>
-        <ul>${pinsHtml}</ul>
-        <h3>Live Camera Photos</h3>
-        ${photosHtml}`,
+      text,
+      html,
     })
     return true
   } catch (e) {

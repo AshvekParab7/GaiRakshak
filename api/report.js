@@ -8,7 +8,7 @@ const NEARBY_RADIUS_M = 250
 const USER_COOLDOWN_MINUTES = Number(process.env.USER_COOLDOWN_MINUTES || 5)
 const ALERT_MIN_REPORTERS = Number(process.env.ALERT_MIN_REPORTERS || 2)
 const ALERT_REPEAT_STEP = Number(process.env.ALERT_REPEAT_STEP || 3)
-const ALERT_COOLDOWN_MINUTES = Number(process.env.ALERT_COOLDOWN_MINUTES || 120)
+const ALERT_COOLDOWN_MINUTES = Number(process.env.ALERT_COOLDOWN_MINUTES || 1440)
 
 const MAX_FAILED_RETRIES = 5
 const FAILED_RETRY_WINDOW_MS = 5 * 60_000
@@ -107,26 +107,25 @@ async function maybeSendVillageAlert(s, village, nowMs) {
       .from('village_alert_logs')
       .select('id, unique_reporters_at_alert, sent_at')
       .eq('village_name', village.name)
-      .gte('sent_at', since24h)
       .order('sent_at', { ascending: false })
       .limit(1)
       .maybeSingle()
   )
 
-  const cooldownPassed = !lastAlert || (nowMs - Date.parse(lastAlert.sent_at)) >= ALERT_COOLDOWN_MINUTES * 60_000
-  const isFirstAlert = !lastAlert && uniqueReporters >= ALERT_MIN_REPORTERS
-  const isEscalation = Boolean(lastAlert) && cooldownPassed && uniqueReporters >= lastAlert.unique_reporters_at_alert + ALERT_REPEAT_STEP
+  const lastSentMs = lastAlert ? Date.parse(lastAlert.sent_at) : 0
+  const lastAlertIn24h = Boolean(lastAlert) && (nowMs - lastSentMs) < 24 * 3600_000
+  const cooldownPassed = !lastAlert || (nowMs - lastSentMs) >= ALERT_COOLDOWN_MINUTES * 60_000
+  const isFirstAlert = !lastAlertIn24h && cooldownPassed && uniqueReporters >= ALERT_MIN_REPORTERS
+  const isEscalation = lastAlertIn24h && cooldownPassed && uniqueReporters >= lastAlert.unique_reporters_at_alert + ALERT_REPEAT_STEP
 
   let emailSent = false
   if (isFirstAlert || isEscalation) {
-    const { email, panchayat } = findPanchayatEmail(village.name, village.subDist)
+    const { email } = findPanchayatEmail(village.name, village.subDist)
     emailSent = await notifyPanchayat({
       recipientEmail: email,
-      panchayatName: panchayat,
       village,
       reports24h,
       uniqueReporters,
-      isEscalation,
     })
     if (emailSent) {
       must(await s.from('village_alert_logs').insert({
